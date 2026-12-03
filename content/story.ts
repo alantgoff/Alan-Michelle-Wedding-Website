@@ -45,10 +45,12 @@ export type StoryMoment = {
   photo?: PhotoKey;
   caption?: string;
   notes?: StoryNote[];
+  /** Optional: more photographs shown small, in a row after the main ones. */
+  small?: AlbumKey[];
 };
 
 export const story: StoryMoment[] = [
-  { date: "October 7, 2023", title: "Where it started: the OU trip", short: "The OU trip", photos: ["ou-trip"] },
+  { date: "October 7, 2023", title: "Where it started: the OU trip", short: "The OU trip", photos: ["ou-trip"], small: ["ou-cooler-field", "ou-cooler-totoro", "ou-cooler-lid"] },
   { date: "December 9, 2023", title: "Vermont", photos: ["vermont", "vermont-friends"] },
   { title: "Hawaiʻi", photos: ["hawaii", "hawaii-lighthouse", "hawaii-beach"] },
   { title: "Yosemite", photos: ["yosemite", "yosemite-friends"] },

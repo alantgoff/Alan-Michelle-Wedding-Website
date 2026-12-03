@@ -101,6 +101,9 @@ export type AlbumPhoto = { src: string; width: number; height: number; alt: stri
 
 export const album = {
   "ou-trip": { src: "/photos/story/01.jpg", width: 1500, height: 2000, alt: "The two of us in front of a towering cowboy statue at a crowded fair, both making the same hand sign." },
+  "ou-cooler-field": { src: "/photos/story/28.jpg", width: 1206, height: 750, alt: "A hand-painted cooler: a Texas Longhorns football field between TEXAS and LONGHORN banners, signed “alan & michelle” and “Red River Weekend 2023”." },
+  "ou-cooler-totoro": { src: "/photos/story/29.jpg", width: 946, height: 1141, alt: "Another side of the painted cooler: a grinning Totoro holding up a “Hook ’em” foam hand." },
+  "ou-cooler-lid": { src: "/photos/story/30.jpg", width: 977, height: 895, alt: "The cooler’s lid, painted with ALAN over crossed swords and a TKE crest, above the UT Tower and three cheering yellow birds." },
   "vermont-friends": { src: "/photos/story/02.jpg", width: 2000, height: 1500, alt: "Six of us around a table of pizzas in a wood-paneled brewery in Vermont, with a lit Christmas tree in the corner." },
   vermont: { src: "/photos/story/03.jpg", width: 2000, height: 1500, alt: "A selfie on a chairlift in Vermont, in ski helmets and goggles, with snowy trees behind us." },
   hawaii: { src: "/photos/story/04.jpg", width: 2000, height: 1500, alt: "The two of us at a railed lookout high above the ocean in Hawaiʻi, with a lighthouse on the shore below." },

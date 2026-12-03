@@ -86,6 +86,23 @@ export default function Story() {
                     </div>
                   ) : null}
 
+                  {moment.small?.length ? (
+                    // More photographs, set small in a row under the main ones.
+                    <div className="story-plates story-plates-small">
+                      {moment.small.map((key, j) => {
+                        const photo: AlbumPhoto = album[key];
+                        return (
+                          <figure key={key} className="plate plate-small" style={{ rotate: (i + j) % 2 ? "0.9deg" : "-0.7deg" }}>
+                            <div className="plate-photo">
+                              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 820px) 30vw, 200px" />
+                            </div>
+                            {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+
                   {moment.photo ? (
                     // A single tipped-in plate from the main photo manifest.
                     <figure className="plate" style={{ rotate: i % 2 ? "0.8deg" : "-1deg" }}>

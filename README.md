@@ -206,7 +206,8 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   pasted in as path data, so nothing is computed when a page loads.
 - Our story is set like a small book: fourteen chapters on a spine, each with its photographs mounted
   as plates with paper corners. Add `text` to a chapter in `content/story.ts` and it opens with a drop cap; add
-  `notes` and they appear in the margin, initialled, one voice each.
+  `notes` and they appear in the margin, initialled, one voice each; add `small` for extra photographs
+  set small in a row under the main ones (the OU trip's painted cooler).
 - Dress code shows the palette as pinked cloth samples and has a plumeria that moves from ear to ear.
 - Each registry is a postcard, postmarked Kualoa on the wedding day.
 
