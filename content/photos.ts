@@ -104,6 +104,8 @@ export const album = {
   "vermont-friends": { src: "/photos/story/02.jpg", width: 2000, height: 1500, alt: "Six of us around a table of pizzas in a wood-paneled brewery in Vermont, with a lit Christmas tree in the corner." },
   vermont: { src: "/photos/story/03.jpg", width: 2000, height: 1500, alt: "A selfie on a chairlift in Vermont, in ski helmets and goggles, with snowy trees behind us." },
   hawaii: { src: "/photos/story/04.jpg", width: 2000, height: 1500, alt: "The two of us at a railed lookout high above the ocean in Hawaiʻi, with a lighthouse on the shore below." },
+  "hawaii-lighthouse": { src: "/photos/story/26.jpg", width: 1500, height: 2000, alt: "Looking down a green slope to a white lighthouse on the shore, with the road beside it and waves breaking over the reef." },
+  "hawaii-beach": { src: "/photos/story/27.jpg", width: 1500, height: 2000, alt: "The two of us barefoot on the sand at the water’s edge, under gray clouds and a gold sky at sunset." },
   "yosemite-friends": { src: "/photos/story/05.jpg", width: 2000, height: 1333, alt: "A group of eleven friends at Yosemite, in front of a granite valley with a waterfall in the distance." },
   yosemite: { src: "/photos/story/06.jpg", width: 1932, height: 1932, alt: "A selfie at dusk among tall pines at Yosemite, one of us waving." },
   bali: { src: "/photos/story/07.jpg", width: 2000, height: 1500, alt: "The two of us at night beside a softly lit pool in Bali.", caption: "Bali" },

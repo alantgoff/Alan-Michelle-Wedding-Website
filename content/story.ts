@@ -50,7 +50,7 @@ export type StoryMoment = {
 export const story: StoryMoment[] = [
   { date: "October 7, 2023", title: "Where it started: the OU trip", short: "The OU trip", photos: ["ou-trip"] },
   { date: "December 9, 2023", title: "Vermont", photos: ["vermont", "vermont-friends"] },
-  { title: "Hawaiʻi", photos: ["hawaii"] },
+  { title: "Hawaiʻi", photos: ["hawaii", "hawaii-lighthouse", "hawaii-beach"] },
   { title: "Yosemite", photos: ["yosemite", "yosemite-friends"] },
   { title: "Bali and Thailand", photos: ["bali", "thailand"] },
   { title: "Our first New York trip, while we were long-distance", short: "New York", photos: ["new-york-1", "new-york-2"] },
