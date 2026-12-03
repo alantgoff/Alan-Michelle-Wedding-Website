@@ -25,6 +25,8 @@ export type Passage = {
   at?: PointKey;
   /** For a day out that closes on some days: the days it opens (My week greys out the rest). */
   open?: Weekday[];
+  /** A day out's kind, which groups it on Explore Oʻahu: see `explore.kinds`. */
+  kind?: "tour" | "beach" | "hike" | "garden";
 };
 
 export type Weekday = "Sun" | "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat";
@@ -67,16 +69,16 @@ export type Spot = {
 export const island = {
   /** The banner and the chapter names. */
   page: {
-    tab: "The island",
-    kicker: "Where we are",
-    title: "The island",
-    intro: "Our picks for where to eat and what to do, on a map or as a list, and what to know before you go in the water.",
+    tab: "Explore Oʻahu",
+    kicker: "Our recommendations",
+    title: "Explore Oʻahu",
+    intro: "Our picks for where to eat and what to do with your free time, sorted by kind, on a map or as a list, with a link to each place. And what to know before you go in the water.",
     chapters: {
       picks: "Our picks",
       poke: "Poke",
-      eat: "Where to eat",
+      eat: "Restaurants",
       spots: "The best spots",
-      explore: "Days out",
+      explore: "Things to do",
       water: "In the water",
       rules: "Rules worth knowing",
       venue: "About the venue",
@@ -234,66 +236,73 @@ export const island = {
         { when: "Sunday", text: "Waiāhole Poi Factory, on the way back to town, pounds poi by hand on Sundays.", href: "#waiahole" },
       ],
     },
+    /** The kinds of day out, in the order they are listed under Things to do. */
+    kinds: [
+      { kind: "tour", id: "tours", title: "Tours" },
+      { kind: "beach", id: "beaches", title: "Beaches and snorkeling" },
+      { kind: "hike", id: "hikes", title: "Hikes and lookouts" },
+      { kind: "garden", id: "gardens", title: "Gardens and temples" },
+    ] as const,
     lede:
       "The windward side is at its loveliest within a short drive of the ranch. Kahana Valley is about five miles up the road and Waiāhole’s poi shop four miles down it. The Byodo-In Temple is about eight miles away and Hoʻomaluhia about twelve. Kailua’s beaches are nearer seventeen, so allow forty minutes. Hours and prices here are as they stood in late 2026, and we will check them again before you fly.",
     passages: [
       {
         // VERIFY before invitations: tour names and lengths, the Ocean Voyage’s Sunday/holiday rule, and how far ahead UTV tours sell out. Source: kualoa.com.
-        id: "kualoa-tours", at: "kualoa",
+        id: "kualoa-tours", kind: "tour", at: "kualoa",
         title: "More of Kualoa",
         text: "If you would like to see more of the ranch, Kualoa runs its own tours. The ninety-minute Movie Sites & Ranch Tour visits Kaʻaʻawa Valley. The Ocean Voyage (not on Sundays or federal holidays) crosses a Hawaiian fishpond the ranch dates to about eight hundred years ago, and there are a farm tour, horseback rides and UTV tours. The UTVs sell out weeks ahead, so book early at kualoa.com.",
       },
       {
         // VERIFY before invitations: the loop trail and Keaniani lookout are open. Source: dlnr.hawaii.gov/dsp (Ahupuaʻa ʻO Kahana State Park).
-        id: "kahana", at: "kahana",
+        id: "kahana", kind: "hike", at: "kahana",
         title: "Kahana Valley",
         text: "Five miles up the road, Ahupuaʻa ʻO Kahana is a “living park”, where families still make their homes in the valley. An easy one-mile loop climbs to Keaniani lookout, over the bay. Huilua Fishpond, on the east side of the bay, is a National Historic Landmark and one of the few survivors of the roughly ninety-seven fishponds that once lined Oʻahu’s coast. Kahana is one of the wettest valleys on the island, so stay on the trail and keep out of the stream, above all if you have a cut.",
       },
       {
         // VERIFY before invitations: hours (8:30 AM–4:30 PM, last entry 4:15) and admission ($10 adults). Source: byodo-in.com.
-        id: "byodo-in", at: "kaneohe",
+        id: "byodo-in", kind: "garden", at: "kaneohe",
         title: "Byodo-In Temple",
         text: "At the foot of the Koʻolau in Kāneʻohe, the Byodo-In Temple is a smaller copy of the nearly thousand-year-old Byodo-In at Uji, in Japan. The temple is open daily from 8:30 AM to 4:30 PM (last entry 4:15), and admission is $10 for adults. It sits within a memorial park, so dress as you would for a place of worship and leave the beachwear in the car.",
       },
       {
         // VERIFY before invitations: hours (9 AM–4 PM), closed Thursdays, free entry. Source: honolulu.gov/parks (Honolulu Botanical Gardens).
-        id: "hoomaluhia", at: "kaneohe", open: except("Thu"),
+        id: "hoomaluhia", kind: "garden", at: "kaneohe", open: except("Thu"),
         title: "Hoʻomaluhia Botanical Garden",
         text: "Hoʻomaluhia is four hundred acres of garden under the Koʻolau, planted by region of the tropical world around a 32-acre lake. The Army Corps of Engineers built it to keep Kāneʻohe from flooding, and it is free. It is open from 9 AM to 4 PM but closed every Thursday, so plan it for another day.",
       },
       {
         // VERIFY before invitations: Kailua Beach lifeguard hours (8 AM–6:30 PM), Lanikai’s holiday parking closures and planned signs, TheBus 671. Sources: Honolulu Ocean Safety (honolulu.gov/ocean); honolulu.gov/dts; thebus.org.
-        id: "kailua", at: "kailua",
+        id: "kailua", kind: "beach", at: "kailua",
         title: "Kailua and Lanikai",
         text: "Start at Kailua Beach, which has a parking lot and lifeguards every day from 8 AM to 6:30 PM. Lanikai, around the point, has no lifeguard and almost no parking: the city closes its streets to parking from 10 AM to 3 PM on many holiday weekends and is planning permanent no-parking signs along the loop. Park in Kailua and walk, or take TheBus 671, which loops through Lanikai. The Lanikai Pillbox hike up Kaʻiwa Ridge is about a mile there and back, steep at first and without shade, to concrete lookouts built in 1943. Skip it after rain; the trail gets slippery.",
       },
       {
         // VERIFY before invitations: no commercial activity in Kāneʻohe Bay on Sundays and federal holidays, and which tours hold a state permit. Source: DLNR Division of Boating and Ocean Recreation, HAR §13-256 (Kāneʻohe Bay Ocean Waters).
-        id: "sandbar", at: "heeia", open: except("Sun"),
+        id: "sandbar", kind: "tour", at: "heeia", open: except("Sun"),
         title: "Ahu o Laka, the sandbar",
         text: "Ahu o Laka is a sandbar in the middle of Kāneʻohe Bay that rises from the water at low tide and is awash at high tide. To go with a tour, choose one that holds a state permit for Kāneʻohe Bay. No commercial boat may run in the bay on Sundays or federal holidays, and that week it means Sunday, October 8 and Monday, October 9, Columbus Day. Saturday is your day.",
       },
       {
         // VERIFY before invitations: HIMB’s guided visits (ages five and up) and the ʻOhana Saturday schedule. Source: himb.hawaii.edu.
-        id: "coconut-island", at: "heeia",
+        id: "coconut-island", kind: "tour", at: "heeia",
         title: "Coconut Island, for families",
         text: "Moku o Loʻe, in Kāneʻohe Bay, is home to the Hawaiʻi Institute of Marine Biology: a working lab, reached only on the institute’s own guided visits, by boat, for ages five and up. One of them, ʻOhana Saturday, is held on the first Saturday of each month, which in October 2028 is the 7th. The island’s coconut palms are credited to Princess Bernice Pauahi Bishop, who planted a grove here in the 1880s. Check the institute’s public tours page nearer the time.",
       },
       {
         // VERIFY before invitations: the trail gate hours (7 AM–6:45 PM). Source: dlnr.hawaii.gov/dsp (Kaiwi State Scenic Shoreline).
-        id: "makapuu", at: "makapuu",
+        id: "makapuu", kind: "hike", at: "makapuu",
         title: "Makapuʻu Point",
         text: "The Makapuʻu Point Lighthouse Trail is two miles there and back on pavement, climbing about 500 feet to a lookout above the red-roofed lighthouse of 1909 (the lighthouse itself is off-limits) and, on a clear day, a view of Molokaʻi and Lānaʻi. In October the gate opens at 7 AM and closes at 6:45 PM. There is no shade, water or restroom, and it can be very windy at the top, so bring a hat and plenty to drink.",
       },
       {
         // VERIFY before invitations: closed Mondays and Tuesdays; reservations open two days ahead at 7 AM HST; walk-in tickets at 6:45 AM; $25 entry (12 and under free) plus online fee; $3 cash parking; last entry 1:30 PM; no cancellations or changes. Source: the City’s reservation site, pros.hnl.info/hanauma-bay.
-        id: "hanauma", at: "hanauma", open: except("Mon", "Tue"),
+        id: "hanauma", kind: "beach", at: "hanauma", open: except("Mon", "Tue"),
         title: "Hanauma Bay, with a plan",
         text: "Hanauma Bay is closed every Monday and Tuesday. Visitors from the mainland should reserve: booking opens online two days ahead at 7 AM Hawaiʻi time, and only a few walk-in tickets are handed out at 6:45 AM. For Saturday the 7th, book on Thursday morning; for Sunday, book on the morning of the wedding. As of late 2026, entry is $25 plus a small online fee (children twelve and under are free), parking is $3 in cash, the last entry is at 1:30 PM, and everyone watches a short film before going down to the water. Bookings cannot be canceled or changed, so be sure of your day.",
       },
       {
         // VERIFY before invitations: the Pūpūkea marine-life rule and Waimea Bay/Laniākea lifeguard hours. Sources: dlnr.hawaii.gov/dar (Marine Life Conservation Districts); Honolulu Ocean Safety.
-        id: "north-shore", at: "pupukea",
+        id: "north-shore", kind: "beach", at: "pupukea",
         title: "The North Shore in October",
         text: "In the state’s calendar October is the end of the North Shore’s calmer season, but the first winter swells often arrive this month. Check the surf forecast, ask a lifeguard, and if a high-surf advisory is posted, stay out of the water. On a calm day, Shark’s Cove and Three Tables, inside the Pūpūkea marine reserve, are lovely for snorkeling. There are no lifeguards there, and nothing may be taken from the water. Waimea Bay and Laniākea have lifeguards daily from 8 AM to 6:30 PM.",
       },

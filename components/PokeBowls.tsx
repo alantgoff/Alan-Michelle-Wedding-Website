@@ -2,7 +2,6 @@ import { POKE_ART, type PokeKind } from "./poke-art";
 import { IslandDot } from "./IslandDot";
 import { picks } from "@/content/picks";
 import { OurPicks } from "./OurPicks";
-import { AddToWeek } from "./WeekPlanner";
 import type { PointKey } from "@/lib/island";
 
 /** Sixteen ticks round the rim, like the brushed band on a rice bowl. */
@@ -70,7 +69,6 @@ export function PokeBowls({ poke }: { poke: Poke }) {
           <span className="place-meta">
             <IslandDot at={poke.store.at} label={poke.store.area} />
           </span>
-          <AddToWeek id={poke.store.id} />
         </p>
         <p className="place-when">
           {poke.store.hours} · {poke.also}

@@ -37,7 +37,6 @@ export function Places({
               <IslandDot at={p.at} label={p.area} />
               {p.price ? <span className="place-price">{p.price}</span> : null}
             </span>
-            <AddToWeek id={placeId(p)} />
           </p>
           <p className="place-what">{p.what}</p>
           {p.order ? (
@@ -60,8 +59,8 @@ export function Places({
 
 /**
  * The same restaurants as a short list, for the Utility page: name (linking to
- * its full entry on The island), where, hours, and "Add to my week". Carries the same
- * `data-open` and closed line, so the "Open on…" filter works on it too.
+ * the restaurant's own website), where, hours, and "Add to my week". Carries the
+ * same `data-open` and closed line, so the "Open on…" filter works on it too.
  */
 export function PlacesCompact({
   places,
@@ -76,7 +75,8 @@ export function PlacesCompact({
         <li className="place" key={p.name} data-open={openNumbers(p)?.join(" ")}>
           {p.open ? <p className="place-closed">{labels.closed}</p> : null}
           <p className="place-head">
-            <a className="place-name" href={`/island#${placeId(p)}`}>
+            {/* Straight to the place's own website, where it has one. */}
+            <a className="place-name" href={p.href ?? `/island#${placeId(p)}`} {...(p.href ? { target: "_blank", rel: "noreferrer" } : {})}>
               {p.name}
             </a>
             <span className="place-meta">

@@ -44,8 +44,8 @@ const chapter = (id: string) => CHAPTERS.find((c) => c.id === id)!;
 /**
  * Utility: the site's useful widgets on one page. They are the same
  * components as on their own pages and keep their state in the same places,
- * so a restaurant saved here is in My week on The island, a city chosen here
- * is chosen on Travel, and so on.
+ * so a city chosen here is chosen on Travel, and so on. My week, the
+ * guest's own day-by-day plans, lives only here.
  */
 export default async function Utility() {
   const [activities, held] = await Promise.all([visibleActivities(), heldGroups()]);

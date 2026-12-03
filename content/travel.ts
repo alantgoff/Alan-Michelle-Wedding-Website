@@ -56,12 +56,12 @@ export const travel = {
   /** The small label on the place we recommend. */
   recommended: "Where we recommend",
   /** Under the weather panel: the sea itself is on The island page. */
-  water: { text: "Going in the ocean? The water in October, the currents and the jellyfish are on The island page.", link: "In the water" },
+  water: { text: "Going in the ocean? The water in October, the currents and the jellyfish are on Explore Oʻahu.", link: "In the water" },
   print: "Print a copy for the glovebox",
   onward: {
    label: "With a free day",
    text: "Where to eat, what to see and how to be a good guest are in a short guide of their own.",
-   link: "Open The island",
+   link: "Open Explore Oʻahu",
   },
  },
 
@@ -77,8 +77,8 @@ export const travel = {
   items: [
    {
     title: "Make a week of it",
-    text: "Arrive the weekend before and fly home the Saturday or Sunday after the wedding. We will plan a few things to do together, with plenty of time to enjoy Hawaiʻi your own way.",
-    link: { href: "#make-a-week", label: "The week" },
+    text: "Arrive any time from the weekend before, and fly home any time after the ceremony on Friday, October 6. We will plan a few things to do together, with plenty of time to enjoy Hawaiʻi your own way.",
+    link: { href: "#make-a-week", label: "Make a week of it" },
    },
    {
     title: "Stay in Waikīkī",
@@ -112,7 +112,7 @@ export const travel = {
     {
      id: "make-a-week",
      title: "Make a week of it",
-     text: "We hope you will treat this as a vacation, not only a wedding. If you can, arrive the weekend before (Saturday, September 30 or Sunday, October 1) and fly home the Saturday or Sunday after the wedding (October 7 or 8). To thank you for coming, we will organize a few things to do together, a turtle snorkel among them, and leave plenty of time to enjoy Hawaiʻi your own way.",
+     text: "We hope you will treat this as a vacation, not only a wedding. If you can, arrive any time from the weekend before (Saturday, September 30 or Sunday, October 1), and fly home any time after the ceremony on Friday, October 6. To thank you for coming, we will organize a few things to do together, a turtle snorkel among them, and leave plenty of time to enjoy Hawaiʻi your own way.",
      link: { href: "/week", label: "What we have planned" },
     },
     {
@@ -341,7 +341,7 @@ export const travel = {
    ceremony: "Time",
    address: "Address",
    maps: "Open the venue in Google Maps",
-   week: "The week, in order",
+   week: "Wedding week, in order",
    here: "Happening here",
    /** Beside each place to stay on the chart. */
    minutes: "{minutes} minutes to the gardens",

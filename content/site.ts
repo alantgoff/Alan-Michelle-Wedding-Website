@@ -40,9 +40,9 @@ export const site = {
   /** The menu at the top of every page, in order. `href` is the page's address without the slash. */
   nav: [
     { href: "", label: "Home" },
-    { href: "week", label: "Week" },
+    { href: "week", label: "Wedding week" },
     { href: "travel", label: "Travel" },
-    { href: "island", label: "Island" },
+    { href: "island", label: "Explore Oʻahu" },
     { href: "story", label: "Our story" },
     { href: "dress-code", label: "Dress code" },
     { href: "faq", label: "FAQ" },

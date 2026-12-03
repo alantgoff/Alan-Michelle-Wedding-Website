@@ -14,8 +14,11 @@ import { hawaiiClock, hawaiiNoon, sunTimes } from "@/lib/sun";
  *
  * If the forecast cannot be fetched for any reason, the typical panel simply
  * stays up. A guest never sees an error where the weather should be.
+ *
+ * With `day`, the typical panel also walks through a typical day, morning to
+ * night (the home page). It steps aside once the real forecast is in.
  */
-export async function WeatherPanel() {
+export async function WeatherPanel({ day: showDay = false }: { day?: boolean } = {}) {
   const day = site.isoDate.slice(0, 10);
   const [year, month, date] = day.split("-").map(Number);
   const { sunrise, sunset } = sunTimes(hawaiiNoon(year, month, date), site.coordinates.lat, site.coordinates.lng);
@@ -57,6 +60,20 @@ export async function WeatherPanel() {
           </div>
         ))}
       </dl>
+
+      {showDay && !forecast && away >= 0 ? (
+        <div className="weather-day">
+          <h3>{weather.day.title}</h3>
+          <dl>
+            {weather.day.parts.map((part) => (
+              <div key={part.when}>
+                <dt>{part.when}</dt>
+                <dd>{fill(part.text, { sunrise: hawaiiClock(sunrise), sunset: hawaiiClock(sunset) })}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
 
       <ul className="weather-lines">
         {weather.notes.map((note) => (

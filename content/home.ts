@@ -36,7 +36,7 @@ export const home = {
     where: "Where",
     stay: {
       label: "Plan the week",
-      text: "Arrive the weekend before, stay in Waikīkī, and fly home the weekend after. Book early, on a rate you can cancel.",
+      text: "Arrive any time from the weekend before, stay in Waikīkī, and fly home any time after the ceremony on Friday, October 6.",
       link: "Where to stay",
     },
     /** Under the venue. */
@@ -49,12 +49,17 @@ export const home = {
     kicker: "The celebration",
     title: "Palikū Gardens",
     place: "A garden lawn under the mountains at Kualoa Ranch, on the windward coast, about 45 minutes from Waikīkī.",
-    placeLink: "About this place",
     sunset: "Sunset",
     sunsetValue: "About {time}",
     ridge: "It drops behind the ridge an hour or more before that.",
     map: "View map",
     calendar: "Add to calendar",
+  },
+
+  /** Under the countdown and the gardens: the weather for the week (components/WeatherPanel.tsx). */
+  weather: {
+    kicker: "The weather",
+    title: "Early October at Kualoa",
   },
 
   /** The cards at the foot of the page, one per page in the menu. */

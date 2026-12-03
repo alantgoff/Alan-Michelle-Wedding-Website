@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Countdown } from "@/components/Countdown";
 import { Horizon } from "@/components/ink/Horizon";
 import { Logo } from "@/components/Logo";
+import { WeatherPanel } from "@/components/WeatherPanel";
 import { NowAtKualoa } from "@/components/NowAtKualoa";
 import { PhotoBackdrop } from "@/components/PhotoFrame";
 import { Reveal } from "@/components/Reveal";
@@ -147,9 +148,7 @@ export default async function Home({
         <div>
           <p className="kicker">{home.facts.kicker}</p>
           <h2>{home.facts.title}</h2>
-          <p className="facts-place">
-            {home.facts.place} <Link href="/island#venue">{home.facts.placeLink}</Link>
-          </p>
+          <p className="facts-place">{home.facts.place}</p>
           <dl>
             <dt>{home.facts.sunset}</dt>
             <dd>
@@ -167,6 +166,14 @@ export default async function Home({
             </a>
           </div>
         </div>
+      </section>
+
+      {/* The weather for the week: what early October brings, until the real
+          forecast takes over about two weeks out (components/WeatherPanel.tsx). */}
+      <section className="home-weather" aria-labelledby="home-weather-title">
+        <p className="kicker">{home.weather.kicker}</p>
+        <h2 id="home-weather-title">{home.weather.title}</h2>
+        <WeatherPanel day />
       </section>
 
       <Tide />

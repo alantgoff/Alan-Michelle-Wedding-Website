@@ -206,7 +206,10 @@ function PlanRow({ s, weekday, loose = false }: { s: Saved; weekday?: number; lo
   return (
     <li className={closed ? "plan plan-closed" : "plan"}>
       <span className="plan-what">
-        <a href={item?.href ?? `/island#${s.id}`}>{s.name}</a>
+        {/* Straight to the place's own website, where it has one. */}
+        <a href={item?.href ?? `/island#${s.id}`} {...(item?.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+          {s.name}
+        </a>
         {item?.at ? <IslandDot at={item.at} label={item.note ?? s.note ?? ""} /> : s.note ? <span className="plan-note">{s.note}</span> : null}
         {closed ? <span className="plan-warn">{words.closedThatDay}</span> : null}
       </span>
@@ -319,8 +322,8 @@ function AddPlan({ day }: { day: WeekDay }) {
   );
 }
 
-/** A day's own plans on the Week page, with a way to add more. */
-export function DayPlans({ iso }: { iso: string }) {
+/** A day's own plans, with a way to add more. `bare` leaves out the "Your plans" title, under a day heading. */
+export function DayPlans({ iso, bare = false }: { iso: string; bare?: boolean }) {
   const { days, words } = usePlanner();
   const saved = useSaved();
   const day = days.find((d) => d.iso === iso);
@@ -328,7 +331,7 @@ export function DayPlans({ iso }: { iso: string }) {
   const mine = saved.filter((s) => s.day === iso);
   return (
     <div className="day-plans">
-      <p className="day-plans-title">{words.yours}</p>
+      {bare ? null : <p className="day-plans-title">{words.yours}</p>}
       {mine.length ? (
         <ul className="plans">
           {mine.map((s) => (
@@ -366,9 +369,9 @@ export type Ours = Record<string, { own: boolean }>;
 
 /**
  * The week as a strip of days, each with a dot per plan, linking to that day
- * on the Week page. Given `ours` (worked out on the server from the events
- * this visitor may see), a day we planned something on carries our seal, and
- * a pressed plumeria if it is just for them.
+ * in the agenda below it on Utility. Given `ours` (worked out on the server
+ * from the events this visitor may see), a day we planned something on
+ * carries our seal, and a pressed plumeria if it is just for them.
  */
 export function WeekStrip({ ours }: { ours?: Ours }) {
   const { days, words } = usePlanner();
@@ -382,9 +385,6 @@ export function WeekStrip({ ours }: { ours?: Ours }) {
           {words.title}
           {count ? <span className="week-strip-count">{count === 1 ? words.plansOne : fill(words.plans, { n: count })}</span> : null}
         </p>
-        <a className="week-strip-link" href="/week">
-          {words.stripLink} →
-        </a>
       </div>
       <ol className="week-strip-days">
         {days.map((d) => {
@@ -393,7 +393,7 @@ export function WeekStrip({ ours }: { ours?: Ours }) {
           return (
             <li key={d.iso}>
               <a
-                href={`/week#day-${d.iso}`}
+                href={`#plan-${d.iso}`}
                 className={[d.offset === 0 ? "is-wedding" : "", us ? "is-ours" : ""].join(" ").trim() || undefined}
                 title={on.map((s) => s.name).join(", ") || undefined}
               >
@@ -437,27 +437,24 @@ export function WeekStrip({ ours }: { ours?: Ours }) {
   );
 }
 
-/** Utility's list of the guest's plans, day by day, with Move and Remove. */
+/**
+ * Utility's planner: every day of the week, each with the guest's plans (Move
+ * and Remove) and "Add a plan" to choose from our picks.
+ */
 export function WeekAgenda() {
-  const { days } = usePlanner();
+  const { days, words } = usePlanner();
   const saved = useSaved();
   if (saved === null) return null;
-  const withPlans = days.filter((d) => saved.some((s) => s.day === d.iso));
   return (
     <div className="week-agenda">
       <Unplaced />
-      {withPlans.map((d) => (
-        <section className="week-agenda-day" key={d.iso}>
+      {days.map((d) => (
+        <section className="week-agenda-day" id={`plan-${d.iso}`} key={d.iso}>
           <h3>
-            <a href={`/week#day-${d.iso}`}>{d.medium}</a>
+            {d.medium}
+            {d.offset === 0 ? <span className="day-badge">{words.wedding}</span> : null}
           </h3>
-          <ul className="plans">
-            {saved
-              .filter((s) => s.day === d.iso)
-              .map((s) => (
-                <PlanRow key={s.id} s={s} weekday={d.weekday} />
-              ))}
-          </ul>
+          <DayPlans iso={d.iso} bare />
         </section>
       ))}
     </div>

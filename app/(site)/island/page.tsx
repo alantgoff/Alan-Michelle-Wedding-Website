@@ -8,12 +8,10 @@ import { OurPicks } from "@/components/OurPicks";
 import { PageHero } from "@/components/Page";
 import { PicksMap } from "@/components/PicksMap";
 import { PokeBowls } from "@/components/PokeBowls";
-import { PlannerProvider, WeekStrip } from "@/components/WeekPlanner";
-import { island, type Place } from "@/content/island";
-import { myWeek } from "@/content/myWeek";
+import { island, type Passage, type Place } from "@/content/island";
 import { picks } from "@/content/picks";
 import { picksByRegion } from "@/lib/picks";
-import { openNumbers, plannable } from "@/lib/plannable";
+import { openNumbers } from "@/lib/plannable";
 import { suggestedWeek } from "@/lib/week";
 
 const copy = island.page;
@@ -30,18 +28,21 @@ const CHAPTERS: ChapterRef[] = [
 const chapter = (id: string) => CHAPTERS.find((c) => c.id === id)!;
 
 /**
- * The island: our picks first, on a drawn map by default (or as the full
- * list), then Foodland's poke, the water, the rules and the venue.
+ * Explore Oʻahu: our recommendations. Our picks first, on a drawn map by
+ * default or as a list sorted by kind (restaurants, then things to do: tours,
+ * beaches, hikes, gardens), then Foodland's poke, the water, the rules and the
+ * venue. Our own schedule is on Wedding week; planning a guest's own days is
+ * on Utility.
  */
 export default function Island() {
   const days = suggestedWeek();
   const { regions, dots } = picksByRegion();
   const places: Place[] = island.eat.groups.flatMap((g): Place[] => g.places);
+  const outings = island.explore.passages as readonly Passage[];
   return (
-    <PlannerProvider days={days} words={myWeek} catalog={plannable()}>
+    <>
       <PageHero kicker={copy.kicker} title={copy.title} intro={copy.intro} photo="island" scene="island" />
       <Contents chapters={CHAPTERS} />
-      <WeekStrip />
 
       <Chapter chapter={chapter("picks")}>
         <OurPicks line={picks.line} />
@@ -83,7 +84,12 @@ export default function Island() {
                       ))}
                     </dl>
                   </div>
-                  <Passages items={island.explore.passages} plan />
+                  {island.explore.kinds.map((k) => (
+                    <div className="explore-kind" id={k.id} key={k.id}>
+                      <h3>{k.title}</h3>
+                      <Passages items={outings.filter((p) => p.kind === k.kind)} heading="h4" />
+                    </div>
+                  ))}
                 </section>
               </>
             }
@@ -119,6 +125,6 @@ export default function Island() {
       <Chapter chapter={chapter("venue")}>
         <Passages items={island.venue.passages} />
       </Chapter>
-    </PlannerProvider>
+    </>
   );
 }

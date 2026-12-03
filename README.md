@@ -31,11 +31,11 @@ reaches a guest.
 | `site.ts` | Names, date, ceremony time, venue, RSVP line, welcome note, the menu, the footer, the 404 page |
 | `home.ts` | The home page: hero lines, "at a glance", the countdown, the welcome card |
 | `groups.ts` | Guest groups and their private invite slugs |
-| `activities.ts` | The Week page: every event, who can see each one, and the page's words |
+| `activities.ts` | Wedding week: every event, who can see each one, what we cover and where to sign up, and the page's words |
 | `travel.ts` | Getting there, the three roads over the mountains, where to stay, packing, the coast map's words, the two-minute version |
-| `island.ts` | The island guide: where to eat, the best spots, planning free days, the water, rules worth knowing, three facts about the venue |
+| `island.ts` | Explore Oʻahu: restaurants, things to do by kind (tours, beaches, hikes, gardens), planning free days, the water, rules worth knowing, three facts about the venue |
 | `boatVote.ts` | The friends' boat vote: the options and the words (prices as notes for you) |
-| `weather.ts` | Typical early-October weather, shown until the real forecast arrives |
+| `weather.ts` | Typical early-October weather and a typical day, shown until the real forecast arrives |
 | `faq.ts` | Questions and answers, in groups |
 | `story.ts` | Our story's chapters (titles, photos, and room for a year, a few lines and margin notes), and the closing |
 | `dressCode.ts` | Dress code guidance, the palette's sample cards, the flowers guests will meet |
@@ -44,13 +44,16 @@ reaches a guest.
 
 ### The pages
 
-Home · Week · Travel · Island · Our story · Dress code · FAQ · Utility are in the menu. Registry is linked
-from the footer and the FAQ until it has real links; add it back to `nav` in `site.ts` when it does.
-The Week page used to be called Activities, then Weekend: `/activities` and `/weekend` still work and forward to `/week`.
+Home · Wedding week · Travel · Explore Oʻahu · Our story · Dress code · FAQ · Utility are in the menu.
+Registry is linked from the footer and the FAQ until it has real links; add it back to `nav` in
+`site.ts` when it does. Wedding week lives at `/week` (it used to be called Activities, then
+Weekend: `/activities` and `/weekend` still forward there) and Explore Oʻahu at `/island`.
 
-Each fact lives in one place. The Week page is the only full schedule (Travel's map and the home
-page point to it); Travel is getting there, staying and getting around; The island is everything
-optional, the sea included. The FAQ gives the short answer and links to the full one.
+Each fact lives in one place, and the two pages guests confuse most have one job each. Wedding week
+is our schedule and nothing else: the only full list of what we planned (Travel's map and the home
+page point to it). Explore Oʻahu is our recommendations for free time, with a link to each place,
+the sea included. Travel is getting there, staying and getting around; My week, a guest's own
+day-by-day plans, is on Utility. The FAQ gives the short answer and links to the full one.
 
 ## Facts, and how they were checked
 
@@ -121,10 +124,10 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
 - The packing list on Travel remembers ticks in the guest's own browser. Nothing is sent anywhere.
 - Travel has a "flying from" picker: choose a city to see the miles, how far to set the watch, and
   what time the wedding-day sunset is back home. It remembers the city on that device.
-- On The island, "Open on…" is a row of days from the Saturday before the wedding to the Sunday
+- On Explore Oʻahu, "Open on…" is a row of days from the Saturday before the wedding to the Sunday
   after: tap one and the restaurants closed that day fade, with a line saying so. It reads each
   place's `open` days in `content/island.ts`, so keep those in step with `hours`.
-- The long pages (Week, Travel, The island, Our story, FAQ, Utility) have a row of their sections
+- The long pages (Travel, Explore Oʻahu, Our story, FAQ, Utility) have a row of their sections
   that sticks under the header as you scroll, with the one you are reading filled in; tap any to
   jump there (`components/JumpBar.tsx`). Without JavaScript the row still sticks and jumps.
 - Utility gathers the useful widgets on one page: the countdown and the time at Kualoa, My week,
@@ -138,8 +141,8 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   named in `lib/island.ts`; content files pick one with `at`.
 - The places on the site are our picks, and the site says so: a small ink seal (a plumeria in a
   ring, `components/Seal.tsx`) and "Our picks" head each list of places, with one line saying it
-  is not a directory (`content/picks.ts`). The same seal marks the days we planned something on.
-- The island opens with our picks on a drawn map (`components/PicksMap.tsx`). Choose a part of
+  is not a directory (`content/picks.ts`). The same seal marks, in My week, the days we planned something on.
+- Explore Oʻahu opens with our picks on a drawn map (`components/PicksMap.tsx`). Choose a part of
   the island and the chart zooms to a close-up of it, a simple drawing of that stretch (Waikīkī
   between the Ala Wai and the sea, Kapahulu Avenue, Lēʻahi...) with each pick a numbered pin. The
   list beside it (below it on a phone) scrolls on its own, so the map stays in view: tap a pin and
@@ -153,21 +156,22 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   scale. A road's path must run left to right (or top to bottom) so its name reads upright; on a
   phone the road and landmark names hide and the neighborhood names grow. A Map/List switch shows the full list instead (`components/IslandViews.tsx`); the
   choice is remembered, links into the list (like `/island#hanauma`) switch to it, and without
-  JavaScript the list is all there is. The parts are `explorer.regions` in `content/island.ts`;
+  JavaScript the list is all there is. The list is sorted by kind: Restaurants (by meal), then
+  Things to do as Tours, Beaches and snorkeling, Hikes and lookouts, and Gardens and temples. A day
+  out joins its group by its `kind`; the groups are `explore.kinds` in `content/island.ts`. The parts are `explorer.regions` in `content/island.ts`;
   a place joins a part by its `at` point. The chart is the same drawing as Travel's coast map
   (`components/IslandChart.tsx`).
-- The island has a poke section for Foodland's counter, with a drawing of each kind
+- Explore Oʻahu has a poke section for Foodland's counter, with a drawing of each kind
   (`components/PokeBowls.tsx`; the drawings' path data is in `components/poke-art.ts`).
-- My week is planned by the day. "Add to my week" on any restaurant, day out or Foodland asks
-  which day (Sat Sep 30 to Sun Oct 8), with the days the place is closed greyed out; after that
-  the button shows the day. The Week page is the planner: every one of the nine days, each with
-  our events, the guest's own plans (move to another day, remove, or "Add a plan" from a list
-  that greys out what's closed that day) and a note or two about the island that day. The Island
-  and Utility pages show the week as a strip of days with a dot per plan. Plans live in the
+- My week, on Utility, is planned by the day: a strip of the nine days (Sat Sep 30 to Sun Oct 8)
+  with a dot per plan and our seal on the days we planned something, then each day with the
+  guest's own plans (move to another day, remove) and "Add a plan" from a list of our picks that
+  greys out what's closed that day. "Add to my week" on Utility's restaurant list does the same.
+  Each plan links straight to the place's own website where it has one. Plans live in the
   guest's browser only (localStorage); anything saved before plans had days waits under "Not on
   a day yet". Code: `components/WeekPlanner.tsx`, `lib/myWeek.ts`; the days come from
   `lib/week.ts` and what can be planned from `lib/plannable.ts`.
-- The kōlea on The island walks a few steps when tapped, and stays still for anyone who has asked
+- The kōlea on Explore Oʻahu walks a few steps when tapped, and stays still for anyone who has asked
   their device for reduced motion.
 - A wrong URL lands on a "past the reef" page rather than a bare 404.
 - Opening an invite link plays a short welcome: the logo rises out of its own waves, greets the
@@ -176,17 +180,17 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
 - On the home page the logo stands in the drawing at the foot of the banner, its two boards in the
   sand on the waterline (placed in the drawing's own units by `.hero-mark`, with a gap left in the
   home scene's line in `components/ink/Horizon.tsx`). Tapping it scatters plumeria down the screen.
-- On the Week page, the days we planned something on carry our seal: in the week strip at the top
-  (with a pressed plumeria if it is just for the guest's group), in the "Day by day" row, and as
-  a lagoon edge and "Planned by us" on the day itself. The marks come only from the events that
-  guest may see (`lib/ours.ts`), and `npm run test:gating` checks it.
-- The Week page shows all nine days of the week we suggest, each with its real date and that
-  evening's sunset, and lists our events in time order; events with no day yet sit under "Dates
-  to come" at the end.
+- Wedding week is a static schedule: each day that has something we planned, and under it each
+  event as a short bullet with the time, where (its little island map, linking straight to the
+  place's own website when `where` is set), a "(Covered by Alan & Michelle)" note when `covered`
+  is set, and a sign-up button when `signup` is. Days with nothing of ours are left out, and
+  events with no day yet sit under "Dates to come". A day appears only when the guest may see
+  something on it (a family-only Thursday stays hidden from everyone else), and
+  `npm run test:gating` checks it.
 - Every page banner closes with a drawing in the logo's navy line (`components/ink/`), and each
   page's drawing is about that page: the venue on Home; a beach umbrella, the snorkel charter and a
-  honu on Week; a plane coming in over Waikīkī and Diamond Head on Travel; a waterfall, palms, a
-  kayak and the Mokulua on The island; the road here (Vermont, Yosemite, Bali, Iceland, Japan,
+  honu on Wedding week; a plane coming in over Waikīkī and Diamond Head on Travel; a waterfall, palms, a
+  kayak and the Mokulua on Explore Oʻahu; the road here (Vermont, Yosemite, Bali, Iceland, Japan,
   Guatemala, Kauaʻi) with a dotted route to the two boards on Our story; an aloha shirt, a sundress
   and a hat on the line on Dress code; a lifeguard tower and a signpost on FAQ; a mailbox on
   Registry; and a message in a bottle past the reef on the 404 page. Each scene is a list of motifs
@@ -203,7 +207,8 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
 
 ## The weather panel
 
-Travel carries a weather panel that changes itself. Until the wedding is about two weeks out it
+The home page (under the countdown, with a typical day morning to night), Travel and Utility
+carry a weather panel that changes itself. Until the wedding is about two weeks out it
 shows what early October typically does on the windward coast, from `content/weather.ts`. Inside
 that window it shows the real forecast for the day, fetched hourly from Open-Meteo — a free
 service that needs no API key, so there is nothing to configure or keep secret. If the fetch fails

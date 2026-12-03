@@ -9,7 +9,6 @@ import type { PickDot, PickRegion } from "@/lib/picks";
 import { CoastChart } from "./IslandChart";
 import { RegionChart } from "./RegionChart";
 import { REGION_MAPS } from "./region-maps";
-import { AddToWeek } from "./WeekPlanner";
 
 type Words = {
   indexLabel: string;
@@ -252,7 +251,6 @@ export function PicksMap({ regions, dots, words, labels }: { regions: PickRegion
                       ) : (
                         <span className="place-name">{p.name}</span>
                       )}
-                      <AddToWeek id={p.id} />
                     </div>
                     <p className="pick-meta">
                       {p.area}
@@ -296,7 +294,6 @@ export function PicksMap({ regions, dots, words, labels }: { regions: PickRegion
                         {numberOf(o.id)}
                       </span>
                       <h4 className="place-name">{o.title}</h4>
-                      <AddToWeek id={o.id} />
                     </div>
                     <p className="place-what">{o.first}</p>
                     {o.rest ? (

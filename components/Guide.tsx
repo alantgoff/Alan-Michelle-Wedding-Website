@@ -4,7 +4,6 @@ import type { Passage } from "@/content/island";
 import { site } from "@/content/site";
 import { IslandDot } from "./IslandDot";
 import { JumpBar, type JumpItem } from "./JumpBar";
-import { AddToWeek } from "./WeekPlanner";
 import { Reveal } from "./Reveal";
 
 /**
@@ -75,11 +74,9 @@ export function Chapter({
  */
 export function Passages({
   items,
-  plan = false,
   heading: H = "h3",
 }: {
   items: readonly PassageItem[];
-  plan?: boolean;
   /** "h4" when the passages sit under a heading of their own. */
   heading?: "h3" | "h4";
 }) {
@@ -87,11 +84,10 @@ export function Passages({
     <div className="passages">
       {items.map((item) => (
         <article className="passage" key={item.title} id={item.id}>
-          {(plan && item.id) || item.at ? (
+          {item.at ? (
             <div className="passage-head">
               <H>{item.title}</H>
-              {item.at ? <IslandDot at={item.at} label={item.title} hideLabel /> : null}
-              {plan && item.id ? <AddToWeek id={item.id} /> : null}
+              <IslandDot at={item.at} label={item.title} hideLabel />
             </div>
           ) : (
             <H>{item.title}</H>

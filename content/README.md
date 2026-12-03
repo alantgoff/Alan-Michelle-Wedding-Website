@@ -61,7 +61,9 @@ If you are not sure of something new, leave it out.
 - **`site.ts`**: names, date, ceremony time, venue, the RSVP line, the menu (`nav`), the footer,
   the 404 page, and the guide labels. Update this first, including `isoDate`.
 - **`home.ts`**: the home page, the countdown and the welcome card.
-- **`activities.ts`**: the Week page. Each event has an `audience`: `everyone`, `family`,
+- **`activities.ts`**: the Wedding week page (our schedule). Mark an event we pay for with
+  `covered: true` (it then reads "Covered by Alan & Michelle"), give one guests book themselves a
+  `signup` link, and set `where` to the place's own website so the location links straight there. Each event has an `audience`: `everyone`, `family`,
   `college` or `wedding-party`. TypeScript catches invalid values, and a guest never sees an event
   that is not for them. This is the only full schedule on the site. An event's `date` is a day name
   within three days of the wedding ("Thursday") or, earlier in the week, its date ("2028-10-02");
@@ -80,9 +82,7 @@ If you are not sure of something new, leave it out.
 - In **`island.ts`**, `explorer` is the picks map: its words and the six parts of the island
   (`regions`), each with the points (`lib/island.ts`) it covers. A place shows in the part that
   covers its `at`.
-- **`myWeek.ts`**: the words for planning the week day by day, and the notes shown under the
-  days they apply to on the Week page (`notes`: e.g. "Hanauma Bay is closed" on Mondays and
-  Tuesdays). Keep those in step with the facts on The island.
+- **`myWeek.ts`**: the words for My week, the guest's own day-by-day planner on the Utility page.
 - **`utility.ts`**: the Utility page's chapter names and its few lines of its own. The widgets on
   it keep their words in their own pages' files.
 - **`boatVote.ts`**: the friends' boat vote (only that group sees it): the options, the words, and

@@ -574,15 +574,6 @@ h3 {
   margin: 0 0 28px;
   color: var(--muted);
 }
-.facts-place a {
-  white-space: nowrap;
-  color: var(--lagoon);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--lagoon) 45%, transparent);
-}
-.facts-place a:hover {
-  border-bottom-color: var(--lagoon);
-}
 .facts dl {
   display: grid;
   grid-template-columns: 116px minmax(0, 1fr);
@@ -1135,58 +1126,6 @@ h3 {
 
 /* ---------- Activities, FAQ, timeline --------------------- */
 
-.activity-day {
-  margin-bottom: 52px;
-}
-.activity-day-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 24px;
-  margin-bottom: 6px;
-}
-.activity-day-head h2 {
-  margin: 0;
-  font-family: var(--body);
-  font-size: 0.78rem;
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--lagoon);
-}
-@media (max-width: 400px) {
-  .activity-day-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-/* A small sun half-sunk into the horizon. */
-.activity-sun {
-  margin: 0;
-  font-size: 0.82rem;
-  font-style: italic;
-  color: var(--muted);
-}
-.activity-sun::before {
-  content: "";
-  display: inline-block;
-  width: 14px;
-  height: 7px;
-  margin-right: 9px;
-  border-radius: 7px 7px 0 0;
-  background: var(--sun);
-  box-shadow: 0 1px 0 0 var(--aqua);
-  vertical-align: 1px;
-}
-.activity {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 20px 38px;
-  padding: 28px 0;
-  border-top: 1px solid var(--rule);
-}
 /* A guest's own group event: a pressed plumeria and a sand wash. Text on
    the wash: deep 10.5:1, muted 5.9:1, lagoon 5.6:1. */
 .activity-mine {
@@ -1212,7 +1151,7 @@ h3 {
 }
 /* Arriving from the home page's link to it: a brief glow that settles, and a
    lagoon rule that stays. Under reduced motion only the rule remains. */
-.activity:target {
+.schedule-event:target {
   box-shadow: inset 3px 0 0 var(--lagoon);
   animation: own-glow 3s ease-out;
   /* Room above for the day's heading, on top of the usual clearance. */
@@ -1226,19 +1165,93 @@ h3 {
     background-color: color-mix(in srgb, var(--aqua) 25%, var(--cream));
   }
 }
-.activity strong {
-  font-weight: 600;
+/* ---------- Wedding week: our schedule ------------------- */
+
+/* Each day that has something of ours, then each event as a bullet: the
+   title (and "covered by" when it is on us), the time and the place, a line
+   or two, and a sign-up link for anything guests book themselves. */
+.schedule {
+  max-width: 880px;
 }
-.activity small {
-  color: var(--muted);
-  font-size: 0.84rem;
+.schedule-day {
+  margin: 0 0 clamp(40px, 6vw, 64px);
 }
-.activity h3 {
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  margin-bottom: 8px;
+.schedule-day > h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
 }
-.activity p {
+.schedule-events {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.schedule-event {
+  position: relative;
+  padding: 20px 0 22px 28px;
+  border-top: 1px solid var(--rule);
+}
+.schedule-event::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 32px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lagoon);
+}
+.schedule-event.activity-mine {
+  padding-left: 46px;
+}
+.schedule-event.activity-mine::before {
+  left: 21px;
+}
+.schedule-event h3 {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+.schedule-covered {
+  display: inline-block;
+  margin-left: 10px;
+  font-family: var(--body);
+  font-size: 0.86rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--lagoon);
+  vertical-align: 0.2em;
+}
+.schedule-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.schedule-time {
+  font-weight: 600;
+  color: var(--deep);
+}
+a.schedule-place {
+  color: var(--deep);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--lagoon) 45%, transparent);
+  text-underline-offset: 3px;
+}
+a.schedule-place::after {
+  content: " ↗";
+  color: var(--lagoon);
+}
+a.schedule-place:hover {
+  text-decoration-color: var(--lagoon);
+}
+.schedule-text {
+  max-width: 62ch;
+  margin: 0;
+}
+.schedule-signup {
+  margin: 14px 0 0;
 }
 
 /* Under the schedule: what each day allows, set like the day list above it. */
@@ -1429,6 +1442,11 @@ h3 {
 .eat-group h3 {
   margin: 0 0 6px;
   font-size: clamp(1.35rem, 2vw, 1.6rem);
+}
+/* Things to do, by kind: tours, beaches, hikes, gardens. Each heading sits
+   clearly above the places under it, as the stages do on Travel. */
+.explore-kind {
+  margin-top: clamp(40px, 5vw, 60px);
 }
 .places {
   display: grid;
@@ -2059,11 +2077,13 @@ a.place-name:hover {
   margin: clamp(44px, 5vw, 64px) 0 0;
 }
 /* A stage of the trip: clearly above the notes under it, on a phone too. */
-.travel-stage > h3 {
+.travel-stage > h3,
+.explore-kind > h3 {
   margin: 0 0 14px;
   font-size: clamp(2rem, 3vw, 2.4rem);
 }
-.travel-stage > h3::before {
+.travel-stage > h3::before,
+.explore-kind > h3::before {
   content: "";
   display: block;
   width: 44px;
@@ -2150,6 +2170,54 @@ a.place-name:hover {
   font-size: 0.86rem;
   line-height: 1.55;
   color: var(--muted);
+}
+/* A typical day, morning to night: the home page's weather, until the real
+   forecast takes over. */
+.weather-day {
+  margin: 34px 0 0;
+  max-width: 78ch;
+}
+.weather-day h3 {
+  margin: 0 0 6px;
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+}
+.weather-day dl {
+  margin: 0;
+}
+.weather-day dl > div {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 4px 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.weather-day dt {
+  padding-top: 4px;
+  font-size: 0.68rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lagoon);
+}
+.weather-day dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+@media (max-width: 560px) {
+  .weather-day dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+/* On the home page, under the countdown and the gardens. */
+.home-weather {
+  padding: 0 var(--gutter) clamp(62px, 10vw, 140px);
+}
+.home-weather > .kicker {
+  margin: 0 0 8px;
+}
+.home-weather > h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
 }
 .weather-lines {
   list-style: none;
@@ -3083,7 +3151,6 @@ footer {
 
 @media (max-width: 820px) {
   .facts,
-  .activity,
   .faq-group,
   .story-moment {
     grid-template-columns: 1fr;
@@ -3288,8 +3355,8 @@ footer {
   .card,
   .stay,
   .passage,
-  .activity,
-  .activity-day-head,
+  .schedule-event,
+  .schedule-day > h2,
   .weather-grid > div,
   .faq details,
   .postcard,
@@ -3398,7 +3465,7 @@ footer {
   /* Colour that carries meaning should survive "print backgrounds: off". */
   .swatch-cloth,
   .activity-mine,
-  .activity-sun::before,
+  .schedule-event::before,
   .plumeria-mark,
   .coast-index-item[aria-pressed="true"],
   .coast-pin[aria-pressed="true"] .coast-pin-name {
@@ -3409,6 +3476,12 @@ footer {
   .activity-mine {
     margin-inline: 0;
     padding-inline: 14px;
+  }
+  .schedule-event.activity-mine {
+    padding-left: 34px;
+  }
+  .schedule-event.activity-mine::before {
+    left: 14px;
   }
 
   /* Links print where they go. */
@@ -3751,13 +3824,14 @@ footer {
   gap: 4px 14px;
   margin: 0 0 10px;
 }
-.passage-head h3 {
+.passage-head h3,
+.passage-head h4 {
   margin: 0;
 }
 .passage[id] {
   scroll-margin-top: calc(var(--clearance) + 8px);
 }
-/* Arriving from My week: a brief wash that fades. */
+/* Arriving from a link to it: a brief wash that fades. */
 .place:target,
 .passage:target {
   animation: saved-arrive 2.4s ease-out;
@@ -3936,7 +4010,7 @@ footer {
 .boat-option-from {
   margin: 4px 0 6px;
 }
-.activity .island-dot {
+.schedule-place .island-dot {
   margin-top: 4px;
 }
 
@@ -4384,9 +4458,6 @@ footer {
 }
 
 /* On the Week page: each day's own plans, below ours. */
-.activity-day-wedding .activity-day-head h2 {
-  color: var(--lagoon);
-}
 .day-badge {
   display: inline-block;
   margin-left: 12px;
@@ -4400,36 +4471,6 @@ footer {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   vertical-align: middle;
-}
-.day-free {
-  margin: 4px 0 0;
-  font-style: italic;
-  color: var(--muted);
-}
-.day-notes {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.day-notes li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 0.9rem;
-}
-.day-notes li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 0.62em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid var(--lagoon);
-}
-.day-notes a {
-  color: var(--deep);
-  text-decoration-color: color-mix(in srgb, var(--lagoon) 45%, transparent);
-  text-underline-offset: 3px;
 }
 .day-plans,
 .unplaced {
@@ -4622,10 +4663,6 @@ footer {
   font-style: italic;
   color: var(--lagoon);
 }
-.week-strip-link {
-  font-size: 0.85rem;
-  color: var(--lagoon);
-}
 .week-strip-days {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -4810,28 +4847,6 @@ footer {
 }
 .contents a[aria-current] .jump-seal circle:first-child {
   fill: var(--white);
-}
-.activity-day-ours {
-  padding-left: clamp(14px, 2vw, 22px);
-  border-left: 3px solid var(--lagoon);
-}
-.activity-day-free {
-  padding-left: clamp(14px, 2vw, 22px);
-  border-left: 3px solid color-mix(in srgb, var(--deep) 10%, transparent);
-}
-.activity-day-free .activity-day-head h2 {
-  color: var(--muted);
-}
-.day-ours {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 0 8px;
-  font-size: 0.72rem;
-  font-style: italic;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lagoon);
 }
 .week-strip-ours {
   display: flex;

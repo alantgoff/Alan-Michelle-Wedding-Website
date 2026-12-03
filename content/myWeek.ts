@@ -1,10 +1,10 @@
 /**
- * MY WEEK: the words for planning the week day by day.
+ * MY WEEK: the words for planning the week day by day, on the Utility page.
  *
- * A guest taps "Add to my week" on a restaurant or a day out on The island
- * (or on Utility) and picks a day; their plans then sit on the Week page in
- * each day, beside ours. It lives in their browser only: nothing is sent
- * anywhere. `{name}`, `{day}` and `{n}` are filled in.
+ * A guest taps "Add to my week" on a restaurant, or "Add a plan" under a day,
+ * and picks from our picks; their plans then sit in that day. It lives in
+ * their browser only: nothing is sent anywhere. `{name}`, `{day}` and `{n}`
+ * are filled in.
  */
 export const myWeek = {
   title: "My week",
@@ -23,7 +23,7 @@ export const myWeek = {
   remove: "Remove",
   removeLabel: "Remove {name} from my week",
 
-  // In each day on the Week page
+  // In each day of the planner
   yours: "Your plans",
   move: "Move",
   moveLabel: "Move {name} to another day",
@@ -43,27 +43,15 @@ export const myWeek = {
   unplacedHint: "Pick a day for each and it moves into the week below.",
   pickDay: "Pick a day",
 
-  // The week strip on The island and Utility
+  // The week strip over the planner
   plans: "{n} plans",
   plansOne: "1 plan",
-  stripEmpty: "Tap “Add to my week” on any restaurant or day out and pick a day. Your plans then sit on the Week page, beside ours.",
-  stripLink: "Plan your week",
+  stripEmpty: "Tap “Add a plan” under any day below, or “Add to my week” on a restaurant, and your plans sit in that day.",
   stripLabel: "My week, day by day",
   /** The key under the strip where our events are marked. */
   legendOurs: "Planned by us",
   legendYours: "Your plans",
   forYou: "Just for you",
-
-  /**
-   * Notes on the Week page under the days they apply to, from the facts on
-   * The island (see the VERIFY notes there). `days` are weekdays.
-   */
-  notes: [
-    { days: ["Sun"], text: "No tour boats or charters in Kāneʻohe Bay on Sundays.", href: "/island#sandbar" },
-    { days: ["Mon", "Tue"], text: "Hanauma Bay is closed.", href: "/island#hanauma" },
-    { days: ["Thu"], text: "Hoʻomaluhia Botanical Garden is closed.", href: "/island#hoomaluhia" },
-    { days: ["Wed", "Sun"], text: "Waiāhole Poi Factory pounds poi by hand.", href: "/island#waiahole" },
-  ] as { days: ("Sun" | "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat")[]; text: string; href: string }[],
 };
 
 export type MyWeekWords = typeof myWeek;

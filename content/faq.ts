@@ -67,7 +67,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Is anything planned besides the wedding?",
         a: "Yes. To thank you for coming, we are organizing a few things to do together during the week, a turtle snorkel on us among them, with plenty of time left to enjoy Hawaiʻi your own way.",
-        link: { href: "/week", label: "The week, in order" },
+        link: { href: "/week", label: "Wedding week, in order" },
       },
       {
         q: "Is there a registry?",
@@ -82,7 +82,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How long should we come for?",
-        a: "A week, if you can. Arrive the weekend before and fly home the Saturday or Sunday after the wedding, and treat it as a vacation.",
+        a: "A week, if you can. Arrive any time from the weekend before, fly home any time after the ceremony on Friday, October 6, and treat it as a vacation.",
         link: { href: "/travel#make-a-week", label: "Make a week of it" },
       },
       {
@@ -165,7 +165,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Will my phone work?",
         a: "Mostly. Some beaches, mountains and valleys have no signal, so save the venue address and a screenshot of the week’s schedule before you set off.",
-        link: { href: "/week", label: "The week, to screenshot" },
+        link: { href: "/week", label: "Wedding week, to screenshot" },
       },
       {
         q: "Can I take fruit or my lei home?",
