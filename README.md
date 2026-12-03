@@ -99,8 +99,8 @@ textures rather than photographs. Add `standin: true` to such an entry and it wi
 ## The logo
 
 `public/logo.png` is the wedding logo with its white paper removed, so it sits on any background in
-its own navy ink. It appears in the navigation, at the top of the home page, at the end of Our
-Story, and as a seal in the footer of every page. The browser-tab icon (`app/icon.png`), the
+its own navy ink. It appears in the navigation, in the drawing at the foot of the home banner, at the end
+of Our Story, and as a seal in the footer of every page. The browser-tab icon (`app/icon.png`), the
 home-screen icon (`app/apple-icon.png`) and the link-preview card shown when someone texts or posts
 a link to the site (`app/opengraph-image.png`) are all made from it.
 
@@ -173,7 +173,9 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
 - Opening an invite link plays a short welcome: the logo rises out of its own waves, greets the
   guest's group by name, and lifts away to the home page. It plays once, a tap skips it, and anyone
   who has asked their device for reduced motion goes straight to the page.
-- Tapping the logo at the top of the home page scatters plumeria down the screen.
+- On the home page the logo stands in the drawing at the foot of the banner, its two boards in the
+  sand on the waterline (placed in the drawing's own units by `.hero-mark`, with a gap left in the
+  home scene's line in `components/ink/Horizon.tsx`). Tapping it scatters plumeria down the screen.
 - On the Week page, the days we planned something on carry our seal: in the week strip at the top
   (with a pressed plumeria if it is just for the guest's group), in the "Day by day" row, and as
   a lagoon edge and "Planned by us" on the day itself. The marks come only from the events that

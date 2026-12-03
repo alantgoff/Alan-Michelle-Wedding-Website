@@ -386,20 +386,55 @@ h3 {
 .hero-copy {
   color: var(--deep);
 }
-/* The logo, which is also a button: tap it and plumeria spill out. It rocks
-   on its tail under the pointer, like boards stood in the sand. */
+/* The logo, which is also a button: tap it and plumeria spill out. It stands
+   in the drawing at the foot of the banner, two boards in the sand on the
+   waterline, and rocks on its tail under the pointer.
+   Placed in the drawing's own units (the home scene in ink/Horizon.tsx), so
+   it stays on the line at any window size. The drawing is bottom-aligned and
+   centred, scaled to --horizon-h: one unit is --horizon-h / canvas height.
+   The logo's own ground waves sit 94.5% of the way down the artwork. */
 .hero-mark {
-  display: block;
-  margin: 0 0 clamp(10px, 2svh, 20px) -4px;
+  --u: calc(var(--horizon-h) / 210);
+  --x: 1300; /* centre, in the 1440-wide canvas */
+  --cx: 720;
+  --shore: 50; /* the waterline, up from the canvas foot */
+  --tall: 140;
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + (var(--x) - var(--cx)) * var(--u));
+  bottom: calc((var(--shore) - var(--tall) * 0.055) * var(--u));
+  translate: -50% 0;
+  margin: 0;
   padding: 0;
   background: none;
   border: 0;
   border-radius: 6px;
   cursor: pointer;
 }
+@media (max-width: 620px) {
+  .hero-mark {
+    --u: calc(var(--horizon-h) / 110);
+    --x: 334; /* in the 390-wide phone canvas */
+    --cx: 195;
+    --shore: 24;
+    --tall: 84;
+  }
+}
+/* It arrives as the pen reaches it, near the end of the horizon's draw. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark {
+    animation: mark-arrive 0.9s ease-out 2.15s backwards;
+  }
+}
+@keyframes mark-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
 .hero-logo {
   display: block;
-  height: clamp(88px, min(14vw, 15.5svh), 178px);
+  height: calc(var(--tall) * var(--u));
   width: auto;
   /* A cream glow that follows the brush strokes, so the line art holds
      over bright sparkling water. */

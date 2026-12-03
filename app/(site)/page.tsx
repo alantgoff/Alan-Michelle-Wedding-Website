@@ -75,9 +75,6 @@ export default async function Home({
           <PhotoBackdrop name="hero" priority />
         </div>
         <div className="hero-copy">
-          <PlumeriaBurst className="hero-mark">
-            <Logo className="hero-logo" sizes="(max-width: 820px) 110px, 160px" priority />
-          </PlumeriaBurst>
           {greeting ? <p className="hero-aloha">{greeting}</p> : null}
           {first && firstLine ? (
             <p className="hero-first">
@@ -102,6 +99,11 @@ export default async function Home({
             ) : null}
           </div>
         </div>
+        {/* The logo stands in the drawing below, its boards in the sand on the
+            waterline: a gap is left for it in the home scene (Horizon.tsx). */}
+        <PlumeriaBurst className="hero-mark">
+          <Logo className="hero-logo" sizes="(max-width: 620px) 16vw, 7.5vw" priority />
+        </PlumeriaBurst>
         <Horizon scene="home" draw />
       </section>
 

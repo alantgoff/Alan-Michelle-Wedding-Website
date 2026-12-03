@@ -76,17 +76,22 @@ export type Scene = "home" | "travel" | "week" | "island" | "story" | "dress" | 
 // Wide scenes are drawn on a 210-high canvas with the sea at 160; phones get
 // their own tighter composition on a 110-high canvas with the sea at 86.
 const SCENES: Record<Scene, { wide: Composition; narrow: Composition }> = {
-  // The whole view: the ridge, a voyaging canoe, the islet, a bird overhead.
+  // The whole view: the ridge, a voyaging canoe, the islet, a bird overhead,
+  // and the wedding logo's two boards stood in the sand at the water's edge.
+  // The logo itself is the page's own image, laid over the drawing by the
+  // .hero-mark rule in globals.css; the line breaks where it stands (wide:
+  // x 1256–1342; narrow: 309–358) so its own waves carry the shore there.
+  // Move it and both places change together.
   home: {
     wide: {
       width: 1440, height: 210, sea: 160,
-      line: "M500 160 C640 158 720 161 838 159 M858 159 C900 158 930 160 962 159 M1090 159 C1180 158 1300 161 1446 159",
-      items: [["ridge", 0, 160], ["cloud", 330, 44], ["waa", 760, 152], ["mokolii", 1028, 160], ["iwa", 1240, 54], ["swell", 560, 186], ["swell-s", 880, 194], ["swell", 1130, 186], ["swell-s", 1330, 198]],
+      line: "M500 160 C640 158 720 161 838 159 M858 159 C900 158 930 160 962 159 M1090 159 C1150 158 1210 160 1256 159 M1342 159 C1380 158 1420 160 1446 159",
+      items: [["ridge", 0, 160], ["cloud", 330, 44], ["waa", 760, 152], ["mokolii", 1028, 160], ["iwa", 1160, 50], ["swell", 560, 186], ["swell-s", 880, 194], ["swell", 1130, 186], ["swell-s", 1392, 198]],
     },
     narrow: {
       width: 390, height: 110, sea: 86,
-      line: "M168 86 C196 85 214 87 232 86 M252 86 C262 85 268 87 278 86 M352 86 C366 85 380 87 394 86",
-      items: [["ridge", -44, 86, 0.42], ["waa", 226, 82, 0.43], ["mokolii", 315, 86, 0.61], ["iwa", 326, 16, 0.5], ["swell-s", 196, 101, 0.8], ["swell-s", 322, 104, 0.8]],
+      line: "M122 86 C140 85 160 87 174 86 M192 86 C198 85 202 87 207 86 M273 86 C285 85 297 87 309 86 M358 86 C372 85 384 87 394 86",
+      items: [["ridge", -70, 86, 0.38], ["waa", 168, 82, 0.4], ["mokolii", 240, 86, 0.55], ["iwa", 228, 14, 0.45], ["swell-s", 150, 101, 0.8], ["swell-s", 286, 104, 0.8]],
     },
   },
   // Arriving: a flight coming in over Waikīkī, the hotels along the sand,
