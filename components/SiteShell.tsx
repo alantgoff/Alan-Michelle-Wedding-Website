@@ -97,7 +97,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <Tide className="tide-footer" />
+      {/* The drawn tide line over the footer; the home page ends without it. */}
+      {pathname === "/" ? null : <Tide className="tide-footer" />}
       <footer>
         <div className="footer-seal">
           <Logo className="footer-logo" sizes="120px" />
