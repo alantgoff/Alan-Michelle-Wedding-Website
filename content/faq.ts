@@ -65,7 +65,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Is anything planned besides the wedding?",
         a: "Yes. To thank you for coming, we are organizing a few things to do together during the week, a turtle snorkel on us among them, with plenty of time left to enjoy Hawaiʻi your own way.",
-        link: { href: "/week", label: "Wedding week, in order" },
+        link: { href: "/week", label: "Wedding Week, in order" },
       },
       {
         q: "Is there a registry?",

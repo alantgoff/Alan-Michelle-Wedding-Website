@@ -75,9 +75,9 @@ export const activities: Activity[] = [
  * recommendations for free time are on Explore Oʻahu (content/island.ts).
  */
 export const weekPage = {
- tab: "Wedding week",
+ tab: "Wedding Week",
  kicker: "Our schedule",
- title: "Wedding week",
+ title: "Wedding Week",
  intro: "Everything we have planned around the wedding, day by day. To thank you for coming all this way, the ones marked covered are on us. The rest of the time is yours to enjoy Hawaiʻi your own way.",
  /** Added to the intro when some events are marked as the guest's own. */
  mineOne: "The one marked with a plumeria is just for you.",

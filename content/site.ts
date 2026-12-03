@@ -40,11 +40,11 @@ export const site = {
   /** The menu at the top of every page, in order. `href` is the page's address without the slash. */
   nav: [
     { href: "", label: "Home" },
-    { href: "week", label: "Wedding week" },
+    { href: "week", label: "Wedding Week" },
     { href: "travel", label: "Logistics" },
     { href: "island", label: "Explore Oʻahu" },
-    { href: "story", label: "Our story" },
-    { href: "dress-code", label: "Dress code" },
+    { href: "story", label: "Our Story" },
+    { href: "dress-code", label: "Dress Code" },
     { href: "faq", label: "FAQ" },
     { href: "utility", label: "Utility" },
   ],
@@ -78,9 +78,9 @@ export const site = {
 
   /** A wrong address. */
   notFound: {
-    tab: "Past the reef",
+    tab: "Past the Reef",
     kicker: "Lost at sea",
-    title: "Past the reef",
+    title: "Past the Reef",
     intro: "There is nothing out here but open water. Whatever you were looking for is back on shore.",
     back: "Back to the beach",
   },

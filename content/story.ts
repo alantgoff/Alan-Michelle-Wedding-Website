@@ -106,7 +106,7 @@ export const story: StoryMoment[] = [
 
 /** The words around the chapters. {date} is filled in for you. */
 export const storyPage = {
-  tab: "Our story",
+  tab: "Our Story",
   /** The banner says only this. */
   title: "Our Story",
   notesLabel: "Notes in the margin",

@@ -44,7 +44,7 @@ reaches a guest.
 
 ### The pages
 
-Home · Wedding week · Logistics · Explore Oʻahu · Our story · Dress code · FAQ · Utility are in the menu.
+Home · Wedding Week · Logistics · Explore Oʻahu · Our Story · Dress Code · FAQ · Utility are in the menu (page titles are in Title Case).
 Registry is linked from the footer and the FAQ until it has real links; add it back to `nav` in
 `site.ts` when it does. Wedding week lives at `/week` (it used to be called Activities, then
 Weekend: `/activities` and `/weekend` still forward there), Logistics at `/travel` (it used to be

@@ -56,13 +56,14 @@ export const travel = {
   print: "Print a copy for the glovebox",
  },
 
- /** Our recommendation, at the very top of the page: a few short bullets, nothing more. */
+ /** Our recommendation, at the very top of the page: four short points, set two by two. */
  twoMinute: {
   title: "Our recommendation",
   /** Its stop in the "In this guide" row. */
   short: "Our recommendation",
   items: [
-   "Arrive any time from the weekend before, and fly home any time after the ceremony on Friday, October 6.",
+   "Arrive any time from the weekend before.",
+   "Fly home any time after the ceremony on Friday, October 6.",
    "Stay in Waikīkī: it has the most rooms and restaurants, and the wedding-day shuttle leaves from there.",
    "Take the shuttle on the wedding day: it picks up in Waikīkī at 2:30 PM and takes about an hour to reach the venue.",
   ],
