@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
 import "./CoastMap.css";
 import { CoastChart } from "./IslandChart";
 import type { Activity } from "@/content/activities";
@@ -11,7 +10,7 @@ import { site } from "@/content/site";
 import { travel, type Stay } from "@/content/travel";
 import { photos, type PhotoKey } from "@/content/photos";
 import { fill } from "@/lib/fill";
-import { anchorFor, minutesOf, offsetFromWedding, weekendDay } from "@/lib/weekend";
+import { minutesOf, offsetFromWedding, weekendDay } from "@/lib/weekend";
 
 /**
  * The windward coast, drawn — a chart of where everything happens.
@@ -46,10 +45,8 @@ const PINS: Pin[] = [
   // Left at every width: on the right it runs into the Waikīkī pin.
   { id: "airport", short: "HNL", x: 50.4, y: 80.5, side: "left", photo: "travel" },
   { id: "waikiki", short: "Waikīkī", x: 62, y: 79.5, side: "right", stays: ["waikiki"] },
-  { id: "koolina", short: "Ko Olina", x: 26.5, y: 75.5, side: "right", stays: ["ko-olina"] },
-  { id: "northshore", short: "North Shore", x: 43, y: 19.5, side: "right", stays: ["laie", "turtle-bay"], photo: "activities" },
   { id: "ridge", short: "Koʻolau", x: 60, y: 44, side: "left" },
-  { id: "kaneohe", short: "Kāneʻohe", x: 70, y: 47.5, side: "right", stays: ["bay"] },
+  { id: "kaneohe", short: "Kāneʻohe", x: 70, y: 47.5, side: "right" },
   { id: "beaches", short: "Kailua", x: 75.5, y: 58.5, side: "right", photo: "welcome" },
   { id: "venue", short: "Palikū Gardens", x: 72, y: 33, side: "right", star: true, photo: "hero" },
 ];
@@ -161,10 +158,6 @@ export function CoastMap({ activities }: { activities: Activity[] }) {
             <a className="coast-link" href={site.mapUrl} target="_blank" rel="noreferrer">
               {words.maps}
             </a>
-            {/* A plain link: only a real page load sets :target on the Week page. */}
-            <a className="coast-link" href="/week">
-              {words.week} →
-            </a>
           </div>
         ) : null}
 
@@ -188,21 +181,11 @@ export function CoastMap({ activities }: { activities: Activity[] }) {
                   <span className="coast-here-when">
                     {weekendDay(a.date)?.label ?? a.date} · {a.time}
                   </span>
-                  <a href={`/week#${anchorFor(a.title)}`}>{a.title}</a>
+                  <span className="coast-here-title">{a.title}</span>
                 </li>
               ))}
             </ul>
           </div>
-        ) : null}
-
-        {place.link ? (
-          <p className="more-link">
-            {place.link.href.startsWith("#") ? (
-              <a href={place.link.href}>{place.link.label} →</a>
-            ) : (
-              <Link href={place.link.href}>{place.link.label} →</Link>
-            )}
-          </p>
         ) : null}
 
         {pin.photo ? (

@@ -12,10 +12,12 @@ export function PageHero({
   photo,
   scene,
 }: {
-  kicker: string;
+  /** The small line over the title; leave it out for a title on its own. */
+  kicker?: string;
   /** Usually a string; a page may pass its headline set in two lines. */
   title: ReactNode;
-  intro: string;
+  /** The lines under the title; leave it out for a title on its own. */
+  intro?: string;
   photo: PhotoKey;
   /** Which stretch of the drawn coast closes the banner. */
   scene: Scene;
@@ -26,9 +28,9 @@ export function PageHero({
         <PhotoBackdrop name={photo} priority />
       </div>
       <div>
-        <p className="kicker">{kicker}</p>
+        {kicker ? <p className="kicker">{kicker}</p> : null}
         <h1>{title}</h1>
-        <p className="lede">{intro}</p>
+        {intro ? <p className="lede">{intro}</p> : null}
       </div>
       <Horizon scene={scene} />
     </section>

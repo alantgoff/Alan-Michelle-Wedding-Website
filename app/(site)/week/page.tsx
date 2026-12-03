@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BoatVote } from "@/components/BoatVote";
 import { MoreLink } from "@/components/Guide";
 import { IslandDot } from "@/components/IslandDot";
@@ -123,12 +122,6 @@ export default async function Week({
         </Section>
       ) : null}
 
-      <aside className="onward">
-        <p className="onward-text">{copy.freeTime.text}</p>
-        <Link className="button button-quiet" href="/island">
-          {copy.freeTime.link}
-        </Link>
-      </aside>
     </>
   );
 }

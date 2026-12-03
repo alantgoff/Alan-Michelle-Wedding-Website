@@ -32,7 +32,7 @@ reaches a guest.
 | `home.ts` | The home page: hero lines, "at a glance", the countdown, the welcome card |
 | `groups.ts` | Guest groups and their private invite slugs |
 | `activities.ts` | Wedding week: every event, who can see each one, what we cover and where to sign up, and the page's words |
-| `travel.ts` | Getting there, the three roads over the mountains, where to stay, packing, the coast map's words, the two-minute version |
+| `travel.ts` | The Logistics page: our recommendation (three bullets), getting there, the shuttle, where to stay (Waikīkī), the coast map's words, and the packing list (shown on Utility) |
 | `island.ts` | Explore Oʻahu: restaurants, things to do by kind (tours, beaches, hikes, gardens), planning free days, the water, rules worth knowing, three facts about the venue |
 | `boatVote.ts` | The friends' boat vote: the options and the words (prices as notes for you) |
 | `weather.ts` | Typical early-October weather and a typical day, shown until the real forecast arrives |
@@ -44,20 +44,21 @@ reaches a guest.
 
 ### The pages
 
-Home · Wedding week · Travel · Explore Oʻahu · Our story · Dress code · FAQ · Utility are in the menu.
+Home · Wedding week · Logistics · Explore Oʻahu · Our story · Dress code · FAQ · Utility are in the menu.
 Registry is linked from the footer and the FAQ until it has real links; add it back to `nav` in
 `site.ts` when it does. Wedding week lives at `/week` (it used to be called Activities, then
-Weekend: `/activities` and `/weekend` still forward there) and Explore Oʻahu at `/island`.
+Weekend: `/activities` and `/weekend` still forward there), Logistics at `/travel` (it used to be
+called Travel) and Explore Oʻahu at `/island`.
 
 Each fact lives in one place, and the two pages guests confuse most have one job each. Wedding week
-is our schedule and nothing else: the only full list of what we planned (Travel's map and the home
+is our schedule and nothing else: the only full list of what we planned (Logistics' map and the home
 page point to it). Explore Oʻahu is our recommendations for free time, with a link to each place,
-the sea included. Travel is getting there, staying and getting around; My week, a guest's own
+the sea included. Logistics is getting there, staying (Waikīkī only) and getting around; My week, a guest's own
 day-by-day plans, is on Utility. The FAQ gives the short answer and links to the full one.
 
 ## Facts, and how they were checked
 
-The guide pages (Travel and The island) are full of facts: opening hours, laws, drive times, Hawaiian words and stories. Each one was researched and then checked a second time against
+The guide pages (Logistics and Explore Oʻahu) are full of facts: opening hours, laws, drive times, Hawaiian words and stories. Each one was researched and then checked a second time against
 a primary source, and anything a checker could not confirm was left out. Please keep that standard:
 if you are not sure of something, do not print it.
 
@@ -121,13 +122,17 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   confirmed in `content/site.ts`.
 - On a phone the menu folds behind a "Menu" button, so the header is one short row. Without
   JavaScript the links simply show.
-- The packing list on Travel remembers ticks in the guest's own browser. Nothing is sent anywhere.
-- Travel has a "flying from" picker: choose a city to see the miles, how far to set the watch, and
+- The packing list, on Utility, remembers ticks in the guest's own browser. Nothing is sent anywhere.
+- Logistics has a "flying from" picker: choose a city to see the miles, how far to set the watch, and
   what time the wedding-day sunset is back home. It remembers the city on that device.
 - On Explore Oʻahu, "Open on…" is a row of days from the Saturday before the wedding to the Sunday
   after: tap one and the restaurants closed that day fade, with a line saying so. It reads each
   place's `open` days in `content/island.ts`, so keep those in step with `hours`.
-- The long pages (Travel, Explore Oʻahu, Our story, FAQ, Utility) have a row of their sections
+- Links between pages are kept few on purpose: the menu does the navigating. Pages stand on their
+  own rather than pointing elsewhere; what remains is the calendar download, a handful of FAQ
+  answers that link to the full version, and Utility's week strip. Links to businesses and
+  places (their own websites) are not limited.
+- The long pages (Logistics, Explore Oʻahu, FAQ, Utility) have a row of their sections
   that sticks under the header as you scroll, with the one you are reading filled in; tap any to
   jump there (`components/JumpBar.tsx`). Without JavaScript the row still sticks and jumps.
 - Utility gathers the useful widgets on one page: the countdown and the time at Kualoa, My week,
@@ -159,7 +164,7 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   JavaScript the list is all there is. The list is sorted by kind: Restaurants (by meal), then
   Things to do as Tours, Beaches and snorkeling, Hikes and lookouts, and Gardens and temples. A day
   out joins its group by its `kind`; the groups are `explore.kinds` in `content/island.ts`. The parts are `explorer.regions` in `content/island.ts`;
-  a place joins a part by its `at` point. The chart is the same drawing as Travel's coast map
+  a place joins a part by its `at` point. The chart is the same drawing as Logistics' coast map
   (`components/IslandChart.tsx`).
 - Explore Oʻahu has a poke section for Foodland's counter, with a drawing of each kind
   (`components/PokeBowls.tsx`; the drawings' path data is in `components/poke-art.ts`).
@@ -189,7 +194,7 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   `npm run test:gating` checks it.
 - Every page banner closes with a drawing in the logo's navy line (`components/ink/`), and each
   page's drawing is about that page: the venue on Home; a beach umbrella, the snorkel charter and a
-  honu on Wedding week; a plane coming in over Waikīkī and Diamond Head on Travel; a waterfall, palms, a
+  honu on Wedding week; a plane coming in over Waikīkī and Diamond Head on Logistics; a waterfall, palms, a
   kayak and the Mokulua on Explore Oʻahu; the road here (Vermont, Yosemite, Bali, Iceland, Japan,
   Guatemala, Kauaʻi) with a dotted route to the two boards on Our story; an aloha shirt, a sundress
   and a hat on the line on Dress code; a lifeguard tower and a signpost on FAQ; a mailbox on
@@ -197,7 +202,7 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   in `components/ink/Horizon.tsx`, with its own phone layout; the motifs are in `InkDefs.tsx`.
   The banner photograph drifts very slowly, with pools of sunlight that come and go. The
   drawings are engraved by hand in SVG: hatched shade on the ridges, a far range behind, trees and
-  stipple at the foot. The coast map on Travel draws both ranges as hachured relief. The fine detail (hatching, stipple) was generated once and
+  stipple at the foot. The coast map on Logistics draws both ranges as hachured relief. The fine detail (hatching, stipple) was generated once and
   pasted in as path data, so nothing is computed when a page loads.
 - Our story is set like a small book: fourteen chapters on a spine, each with its photographs mounted
   as plates with paper corners. Add `text` to a chapter in `content/story.ts` and it opens with a drop cap; add
@@ -207,7 +212,7 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
 
 ## The weather panel
 
-The home page (under the countdown, with a typical day morning to night), Travel and Utility
+The home page (under the countdown, with a typical day morning to night), Logistics and Utility
 carry a weather panel that changes itself. Until the wedding is about two weeks out it
 shows what early October typically does on the windward coast, from `content/weather.ts`. Inside
 that window it shows the real forecast for the day, fetched hourly from Open-Meteo — a free

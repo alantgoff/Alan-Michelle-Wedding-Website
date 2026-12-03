@@ -1,18 +1,15 @@
 import { IslandDot } from "@/components/IslandDot";
 import { Seal } from "@/components/Seal";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CoastMap } from "@/components/CoastMap";
 import { FlyingFrom } from "@/components/FlyingFrom";
-import { Chapter, Contents, MoreLink, Passages, type ChapterRef } from "@/components/Guide";
-import { PackingList } from "@/components/PackingList";
+import { Chapter, Contents, Passages, type ChapterRef } from "@/components/Guide";
 import { PageHero } from "@/components/Page";
 import { PrintButton } from "@/components/PrintButton";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { flying } from "@/content/flying";
 import { travel } from "@/content/travel";
 import { visibleActivities } from "@/content/visibleActivities";
-import { fill } from "@/lib/fill";
 import { crossings } from "@/lib/flying";
 
 // The chart lists what happens at each place, filtered by the visitor's
@@ -27,12 +24,8 @@ const CHAPTERS: ChapterRef[] = [
   { id: "getting-there", title: copy.chapters.gettingThere },
   { id: "stay", title: copy.chapters.stay },
   { id: "weather", title: copy.chapters.weather },
-  { id: "pack", title: copy.chapters.pack },
 ].map((c, i) => ({ ...c, numeral: NUMERALS[i] }));
 const chapter = (id: string) => CHAPTERS.find((c) => c.id === id)!;
-
-/** Minutes to the gardens for each place to stay, as written on its card: {bay}, {laie}, {waikiki}. */
-const minutes = Object.fromEntries(travel.stays.map((s) => [s.id, s.minutes]));
 
 export default async function Travel() {
   const activities = await visibleActivities();
@@ -44,22 +37,17 @@ export default async function Travel() {
 
       <Contents chapters={CHAPTERS} extra={[{ id: "two-minute", label: travel.twoMinute.short }]} />
 
-      {/* The essentials first; each line points down to its chapter. */}
+      {/* Our recommendation, first and short: a few bullets. */}
       <section className="two-minute" id="two-minute" aria-labelledby="two-minute-title">
         <h2 id="two-minute-title">{travel.twoMinute.title}</h2>
-        <ol>
+        <ul>
           {travel.twoMinute.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{fill(item.text, minutes)}</p>
-              <MoreLink href={item.link.href} label={item.link.label} />
-            </li>
+            <li key={item}>{item}</li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <Chapter chapter={chapter("the-coast")}>
-        <p className="coast-intro">{travel.map.intro}</p>
         <CoastMap activities={activities} />
       </Chapter>
 
@@ -108,7 +96,7 @@ export default async function Travel() {
         </div>
         <div className="passages stay-notes">
           {travel.stayNotes.map((note) => (
-            <article className="passage" key={note.title} id={note.id}>
+            <article className="passage" key={note.title}>
               <h3>{note.title}</h3>
               <p>{note.text}</p>
             </article>
@@ -118,23 +106,8 @@ export default async function Travel() {
 
       <Chapter chapter={chapter("weather")}>
         <WeatherPanel />
-        <p className="weather-water">
-          {copy.water.text} <Link href="/island#water">{copy.water.link} →</Link>
-        </p>
-      </Chapter>
-
-      <Chapter chapter={chapter("pack")}>
-        <PackingList items={travel.packing} status={travel.packingStatus} />
         <PrintButton>{copy.print}</PrintButton>
       </Chapter>
-
-      <aside className="onward">
-        <p className="label">{copy.onward.label}</p>
-        <p className="onward-text">{copy.onward.text}</p>
-        <Link className="button button-quiet" href="/island#eat">
-          {copy.onward.link}
-        </Link>
-      </aside>
     </>
   );
 }

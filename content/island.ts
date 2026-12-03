@@ -222,18 +222,17 @@ export const island = {
    */
   explore: {
     /**
-     * What is open on which day of the wedding week, at the top of the
-     * chapter. Each line is short and points to the passage below (or in
-     * Eating) that tells it in full, by that passage's `id`.
+     * What is open on which day of the wedding week, at the top of Things to
+     * do. Each line is short; the passage below tells it in full.
      */
     byDay: {
       title: "Plan your free days",
       intro: "The island keeps its own timetable. A few things to know before you plan a free day.",
       days: [
-        { when: "Thursday", text: "Hoʻomaluhia Botanical Garden is closed; the Byodo-In Temple is open.", href: "#hoomaluhia" },
-        { when: "Saturday", text: "The day for Kāneʻohe Bay. No tour boat, charter or rental runs there on the Sunday or the holiday Monday.", href: "#sandbar" },
-        { when: "Saturday or Sunday", text: "Hanauma Bay, if you book two days ahead. It is closed Monday and Tuesday.", href: "#hanauma" },
-        { when: "Sunday", text: "Waiāhole Poi Factory, on the way back to town, pounds poi by hand on Sundays.", href: "#waiahole" },
+        { when: "Thursday", text: "Hoʻomaluhia Botanical Garden is closed; the Byodo-In Temple is open." },
+        { when: "Saturday", text: "The day for Kāneʻohe Bay. No tour boat, charter or rental runs there on the Sunday or the holiday Monday." },
+        { when: "Saturday or Sunday", text: "Hanauma Bay, if you book two days ahead. It is closed Monday and Tuesday." },
+        { when: "Sunday", text: "Waiāhole Poi Factory, on the way back to town, pounds poi by hand on Sundays." },
       ],
     },
     /** The kinds of day out, in the order they are listed under Things to do. */
@@ -327,7 +326,6 @@ export const island = {
       {
         title: "The ocean, on its own terms",
         text: "Swim where a lifeguard is on duty, and ask them about the day; nobody knows this water better. Never turn your back on the ocean, never swim alone, and keep the keiki close. If a current takes you, stay calm; currents generally do not pull you under. Float, go with it rather than fight it, and wave and call toward shore. When in doubt, don’t go out.",
-        link: { href: "#kailua", label: "Where the lifeguards are on our side" },
       },
       {
         // VERIFY before invitations: October and November as the months with the most flash floods. Source: National Weather Service Honolulu, weather.gov/hfo.

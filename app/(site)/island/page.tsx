@@ -77,9 +77,7 @@ export default function Island() {
                       {island.explore.byDay.days.map((d) => (
                         <div key={d.when}>
                           <dt>{d.when}</dt>
-                          <dd>
-                            <a href={d.href}>{d.text}</a>
-                          </dd>
+                          <dd>{d.text}</dd>
                         </div>
                       ))}
                     </dl>

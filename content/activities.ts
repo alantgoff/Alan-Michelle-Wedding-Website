@@ -30,7 +30,7 @@ export type Activity = {
  at?: PointKey;
  description: string;
  audience: Audience;
- /** Optional: a line under the event pointing to more, e.g. the shuttle on the Travel page. */
+ /** Optional: a line under the event pointing to more. Keep these rare: the page should stand on its own. */
  link?: { href: string; label: string };
  /** Optional: the place's own website, so the location links straight there. */
  where?: string;
@@ -53,9 +53,9 @@ export const activities: Activity[] = [
  // TODO: welcome drinks: choose the day (see above) and the place in Waikīkī.
  {date:"Days to be confirmed",title:"Sunset welcome drinks",time:"5:30 PM",location:"Waikīkī · place to come",at:"waikiki",description:"A relaxed first hello with sunset views and light bites.",audience:"everyone"},
  // TODO: ceremony time (also in content/site.ts).
- {date:"Friday",title:"Wedding ceremony & reception",time:"Time to come",location:"Palikū Gardens",at:"kualoa",where:"https://www.kualoa.com/weddings",description:"The reason we are all here. Ceremony on the lawn, then dinner and dancing under the lights. A shuttle runs between Waikīkī and the ranch.",audience:"everyone",link:{href:"/travel#shuttle",label:"The wedding-day shuttle"}},
+ {date:"Friday",title:"Wedding ceremony & reception",time:"Time to come",location:"Palikū Gardens",at:"kualoa",where:"https://www.kualoa.com/weddings",description:"The reason we are all here. Ceremony on the lawn, then dinner and dancing under the lights. The shuttle leaves Waikīkī at 2:30 PM and takes about an hour.",audience:"everyone"},
  // TODO: turtle charter: the day, departure time, harbor, operator, how long it runs, and what to bring.
- {date:"Days to be confirmed",title:"Private turtle snorkel charter",time:"Time to come",location:"Harbor to come",description:"A private boat out to snorkel with the honu, Hawaiʻi’s green sea turtles. The day, the harbor and what to bring are to come.",audience:"everyone",covered:true,link:{href:"/island#honu",label:"Giving the honu room"}},
+ {date:"Days to be confirmed",title:"Private turtle snorkel charter",time:"Time to come",location:"Harbor to come",description:"A private boat out to snorkel with the honu, Hawaiʻi’s green sea turtles. The day, the harbor and what to bring are to come.",audience:"everyone",covered:true},
  // TODO: beach meetups: which beaches, and when.
  {date:"Days to be confirmed",title:"Beach meetups",time:"Times to come",location:"Beaches to come",description:"A few meetups at some of the island’s nicest beaches. Which beaches, and when, are to come.",audience:"everyone"},
  // TODO: beach morning: which beach.
@@ -90,8 +90,4 @@ export const weekPage = {
  /** Events whose day is not set yet, after the week. */
  datesToCome: "Dates to come",
  print: "Print the schedule",
- freeTime: {
-  text: "Free time between the gatherings? Explore Oʻahu has our picks for where to eat and what to do, sorted by kind, with a link to each place.",
-  link: "Open Explore Oʻahu",
- },
 };

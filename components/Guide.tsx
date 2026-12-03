@@ -59,10 +59,6 @@ export function Chapter({
         </header>
         {lede ? <p className="chapter-lede">{lede}</p> : null}
         {children}
-        {/* These pages are long, on a phone especially: a way back up. */}
-        <p className="chapter-back">
-          <a href="#contents">{site.guide.back}</a>
-        </p>
       </section>
     </Reveal>
   );

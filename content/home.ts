@@ -37,10 +37,9 @@ export const home = {
     stay: {
       label: "Plan the week",
       text: "Arrive any time from the weekend before, stay in Waikīkī, and fly home any time after the ceremony on Friday, October 6.",
-      link: "Where to stay",
     },
     /** Under the venue. */
-    shuttle: "A shuttle runs from Waikīkī",
+    shuttle: "Shuttle from Waikīkī at 2:30 PM",
     rsvp: "RSVP",
   },
 
@@ -61,9 +60,6 @@ export const home = {
     kicker: "The weather",
     title: "Early October at Kualoa",
   },
-
-  /** The cards at the foot of the page, one per page in the menu. */
-  cardGo: "Explore →",
 
   /** The live line beside the countdown. {clock}, {home}, {time}, {hours}… are filled in for you. */
   now: {

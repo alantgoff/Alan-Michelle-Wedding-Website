@@ -5,13 +5,11 @@ import { Logo } from "@/components/Logo";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { NowAtKualoa } from "@/components/NowAtKualoa";
 import { PhotoBackdrop } from "@/components/PhotoFrame";
-import { Reveal } from "@/components/Reveal";
 import { PlumeriaBurst } from "@/components/PlumeriaBurst";
 import { Tide } from "@/components/Tide";
 import { WelcomeCurtain } from "@/components/WelcomeCurtain";
 import { home } from "@/content/home";
 import { site } from "@/content/site";
-import type { PhotoKey } from "@/content/photos";
 import { heldGroups, ownEvents } from "@/content/visibleActivities";
 import { fill } from "@/lib/fill";
 import { hawaiiClock, hawaiiNoon, sunTimes } from "@/lib/sun";
@@ -20,17 +18,6 @@ import { anchorFor, minutesOf, offsetFromWedding, weekendDay } from "@/lib/weeke
 // Greets guests by their invite group, so it reads the cookie per request.
 // Arriving from an invite link adds ?aloha, which plays the welcome card once.
 export const dynamic = "force-dynamic";
-
-// Each card previews the photo from the page it links to.
-const cardPhoto: Record<string, PhotoKey> = {
-  travel: "travel",
-  week: "activities",
-  island: "island",
-  story: "story",
-  "dress-code": "dressCode",
-  faq: "faq",
-  registry: "registry",
-};
 
 /** "family", "family & wedding party", "college friends, family & wedding party". */
 function together(names: string[]) {
@@ -123,14 +110,13 @@ export default async function Home({
             <dd>
               {site.venue}
               <span>{site.location}</span>
-              <Link href="/travel#shuttle">{home.glance.shuttle} →</Link>
+              <span>{home.glance.shuttle}</span>
             </dd>
           </div>
           <div>
             <dt>{home.glance.stay.label}</dt>
             <dd>
               {home.glance.stay.text}
-              <Link href="/travel#stay">{home.glance.stay.link} →</Link>
             </dd>
           </div>
           <div>
@@ -184,23 +170,6 @@ export default async function Home({
         </div>
         <p>{site.welcome}</p>
       </section>
-
-      <Reveal>
-        <div className="link-grid">
-          {site.nav
-            .filter((item) => item.href)
-            .map((item, i) => (
-              <Link className="link-card" href={`/${item.href}`} key={item.href}>
-                <div className="card-media">
-                  <PhotoBackdrop name={cardPhoto[item.href] ?? "card"} />
-                </div>
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{item.label}</h3>
-                <span className="go">{home.cardGo}</span>
-              </Link>
-            ))}
-        </div>
-      </Reveal>
     </>
   );
 }

@@ -41,7 +41,7 @@ export const site = {
   nav: [
     { href: "", label: "Home" },
     { href: "week", label: "Wedding week" },
-    { href: "travel", label: "Travel" },
+    { href: "travel", label: "Logistics" },
     { href: "island", label: "Explore Oʻahu" },
     { href: "story", label: "Our story" },
     { href: "dress-code", label: "Dress code" },
@@ -74,7 +74,6 @@ export const site = {
   /** The labels on the long guides (Travel, The island). */
   guide: {
     contents: "In this guide",
-    back: "Back to the contents",
   },
 
   /** A wrong address. */

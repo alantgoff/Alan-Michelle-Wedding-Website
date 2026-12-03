@@ -9,7 +9,6 @@ import { site } from "@/content/site";
 import { story, storyClosing, storyPage as copy } from "@/content/story";
 import { fill } from "@/lib/fill";
 import { slug } from "@/lib/slug";
-import { JumpBar } from "@/components/JumpBar";
 
 export const metadata: Metadata = { title: copy.tab };
 
@@ -27,8 +26,8 @@ const ready = story.filter((m) => !/TODO/.test(`${m.date ?? ""} ${m.title} ${m.t
 export default function Story() {
   return (
     <>
-      <PageHero kicker={copy.kicker} title={copy.title} intro={copy.intro} photo="story" scene="story" />
-      <JumpBar items={ready.map((m) => ({ id: slug(m.short ?? m.title), label: m.short ?? m.title }))} label={copy.contents} />
+      {/* Just the title, then the whole story to scroll through: no chapter links. */}
+      <PageHero title={copy.title} photo="story" scene="story" />
       <div className="story-spine">
         {ready.map((moment, i) => (
           <section className="story-moment" key={moment.title} id={slug(moment.short ?? moment.title)} aria-labelledby={`story-${i}`}>

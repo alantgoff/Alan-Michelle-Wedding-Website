@@ -16,7 +16,8 @@ import type { Passage as PassageItem } from "./island";
 import { site } from "./site";
 
 export type Stay = {
-  id: "waikiki" | "laie" | "turtle-bay" | "bay" | "ko-olina";
+  /** Only Waikīkī now: the one place we recommend. */
+  id: "waikiki";
   title: string;
   /** Where it is, for the little locator map on the card (lib/island.ts). */
   at: PointKey;
@@ -32,16 +33,14 @@ export type MapPlace = {
   name: string;
   kind: string;
   blurb: string;
-  /** Where the full story is told; the chart only points there. */
-  link?: { href: string; label: string };
 };
 
 export const travel = {
  /** The banner and the chapter names. */
  page: {
-  tab: "Travel",
-  kicker: "The journey",
-  title: "Travel well",
+  tab: "Logistics",
+  kicker: "Getting here and around",
+  title: "Logistics",
   intro:
    "Come for the week if you can. Here is the honest version of getting here, where to stay, and getting around.",
   chapters: {
@@ -49,52 +48,23 @@ export const travel = {
    gettingThere: "Getting there",
    stay: "Where to stay",
    weather: "Weather",
-   pack: "What to pack",
   },
   /** Under the big number on each place to stay. */
   minutesUnit: "minutes to the gardens",
   /** The small label on the place we recommend. */
   recommended: "Where we recommend",
-  /** Under the weather panel: the sea itself is on The island page. */
-  water: { text: "Going in the ocean? The water in October, the currents and the jellyfish are on Explore Oʻahu.", link: "In the water" },
   print: "Print a copy for the glovebox",
-  onward: {
-   label: "With a free day",
-   text: "Where to eat, what to see and how to be a good guest are in a short guide of their own.",
-   link: "Open Explore Oʻahu",
-  },
  },
 
- /**
-  * The card at the very top of the page: the essentials, each pointing down
-  * to its chapter. {bay}, {laie} and {waikiki} are the minutes on the
-  * places to stay below, so they only ever need changing there.
-  */
+ /** Our recommendation, at the very top of the page: a few short bullets, nothing more. */
  twoMinute: {
-  title: "The two-minute version",
+  title: "Our recommendation",
   /** Its stop in the "In this guide" row. */
-  short: "In two minutes",
+  short: "Our recommendation",
   items: [
-   {
-    title: "Make a week of it",
-    text: "Arrive any time from the weekend before, and fly home any time after the ceremony on Friday, October 6. We will plan a few things to do together, with plenty of time to enjoy Hawaiʻi your own way.",
-    link: { href: "#make-a-week", label: "Make a week of it" },
-   },
-   {
-    title: "Stay in Waikīkī",
-    text: "It has the most rooms, restaurants and evenings out on the island, and the wedding-day shuttle leaves from there. Kualoa is {waikiki} minutes away over the mountains and has no hotel of its own.",
-    link: { href: "#stay", label: "Where to stay" },
-   },
-   {
-    title: "Book early, and keep it refundable",
-    text: "Book as soon as you know you are coming, on a rate you can cancel: the island is busy in October, and the Monday after the wedding is a holiday.",
-    link: { href: "#book-early", label: "Why, and what the bill will say" },
-   },
-   {
-    title: "The wedding-day shuttle",
-    text: "On the wedding day a shuttle runs between Waikīkī and Kualoa Ranch, so you do not need to drive to the wedding.",
-    link: { href: "#shuttle", label: "The shuttle" },
-   },
+   "Arrive any time from the weekend before, and fly home any time after the ceremony on Friday, October 6.",
+   "Stay in Waikīkī: it has the most rooms and restaurants, and the wedding-day shuttle leaves from there.",
+   "Take the shuttle on the wedding day: it picks up in Waikīkī at 2:30 PM and takes about an hour to reach the venue.",
   ],
  },
 
@@ -102,7 +72,7 @@ export const travel = {
   * Getting there, in the order a guest meets it: before the flight, landing,
   * driving on the island, the wedding day, and the flight home. Each group is
   * a small heading on the page with its notes under it.
-  * TODO: shuttle pickup times and where it stops in Waikīkī.
+  * TODO: where the shuttle stops in Waikīkī.
   */
  journey: [
   {
@@ -113,7 +83,6 @@ export const travel = {
      id: "make-a-week",
      title: "Make a week of it",
      text: "We hope you will treat this as a vacation, not only a wedding. If you can, arrive any time from the weekend before (Saturday, September 30 or Sunday, October 1), and fly home any time after the ceremony on Friday, October 6. To thank you for coming, we will organize a few things to do together, a turtle snorkel among them, and leave plenty of time to enjoy Hawaiʻi your own way.",
-     link: { href: "/week", label: "What we have planned" },
     },
     {
      // VERIFY before invitations: REAL ID enforcement, children under 18, the ID-verification fee ($45) and its ten days. Source: tsa.gov (REAL ID; "Acceptable identification at the checkpoint"; TSA ConfirmID).
@@ -174,7 +143,7 @@ export const travel = {
     {
      id: "shuttle",
      title: "The wedding-day shuttle",
-     text: "We have booked a shuttle with room for 65 guests between Waikīkī and Kualoa Ranch on the wedding day, so nobody needs to drive to the wedding, or home from it. Pickup times and where it stops are to come.",
+     text: "We have booked a shuttle with room for 65 guests between Waikīkī and Kualoa Ranch on the wedding day, so nobody needs to drive to the wedding, or home from it. It picks guests up in Waikīkī at 2:30 PM and takes about an hour to reach the venue. Where it stops is to come.",
     },
     {
      // VERIFY before invitations: the route Kualoa Ranch recommends from Waikīkī (kualoa.com, Directions), and parking at the gardens (three tiers, about 80 cars; Kualoa Ranch's Palikū Gardens venue sheet, or ask the ranch).
@@ -185,7 +154,7 @@ export const travel = {
     {
      id: "wedding-afternoon",
      title: "Leave early",
-     text: "If you are driving yourself, leave more time than your map suggests. For the island, our wedding day is an ordinary Friday: schools are in session, and the afternoon traffic over the mountains flows toward the windward side, the same way you will be going. Along this coast there is one road and little way around a slow stretch. Once the ceremony time is set, we will tell you when to leave Waikīkī.",
+     text: "If you are driving yourself, leave more time than your map suggests. For the island, our wedding day is an ordinary Friday: schools are in session, and the afternoon traffic over the mountains flows toward the windward side, the same way you will be going. Along this coast there is one road and little way around a slow stretch. The shuttle leaves Waikīkī at 2:30 PM, and that is a good time to set out if you are driving too.",
     },
     {
      // VERIFY before invitations: the ranch's music curfew (ten o'clock) and the last Route 60 bus. Sources: Kualoa Ranch event rules; thebus.org (Route 60 timetable).
@@ -211,11 +180,11 @@ export const travel = {
  ] satisfies { id: string; title: string; items: PassageItem[] }[],
 
  /**
-  * Where to stay: Waikīkī, which we recommend, then the rest nearest first.
-  * Drive times are without traffic, from two routing services.
+  * Where to stay: Waikīkī, the one place we recommend. Drive time is without
+  * traffic.
   */
  stayIntro:
-  "We recommend staying in Waikīkī, where the wedding-day shuttle runs from. There is no hotel at Kualoa itself. If you would rather be on the quiet side of the island for part of the week, here is where the other beds are, what is legal to rent, and how long the road is from each. Drive times are without traffic; on a Friday afternoon, give yourself more.",
+  "We recommend staying in Waikīkī. It has the most rooms, restaurants and evenings out on the island, and the wedding-day shuttle leaves from there. There is no hotel at Kualoa itself.",
  stays: [
   {
    // VERIFY before invitations: Kualoa Ranch's 45-minute figure, and the resort fee and parking ($45 each at one hotel in late 2026). Sources: kualoa.com; the hotels' own rate pages.
@@ -224,116 +193,54 @@ export const travel = {
    recommended: true,
    title: "Waikīkī",
    minutes: "45",
-   text: "Waikīkī has the most rooms, restaurants and evenings out on the island, and on the wedding day the shuttle runs from here to the ranch and back. Kualoa Ranch puts the drive at about 45 minutes, over the Likelike Highway and through the Wilson Tunnel. Most hotels add a nightly resort fee and parking on top of the room; at one we checked in late 2026, each was $45 before tax.",
-  },
-  {
-   // VERIFY before invitations: Paradise Bay Resort was listed for sale in late 2026; the licensed-rental counts are a snapshot of the City's map from that date. Sources: the hotel; City DPP Short-Term Rental Compliance Map (honolulu.gov/dpp).
-   id: "bay",
-   at: "kaneohe",
-   title: "Kāneʻohe Bay and Kailua",
-   minutes: "15–⁠35",
-   text: "On this side of the mountains, homes are kept for neighbors. A stay of fewer than 30 nights is legal here only in a home the City has licensed, and there are very few: about four dozen in Kailua and a single one in Kāneʻohe when we checked the City’s map in late 2026. A small, long-established hotel on the bay is Paradise Bay Resort in Kahaluʻu, ten to fifteen minutes from the gardens, with kayaks and paddleboards at its docks. Kailua is a little over half an hour away.",
-  },
-  {
-   id: "laie",
-   at: "laie",
-   title: "Lāʻie",
-   minutes: "25",
-   text: "The nearest full-size hotel is the Courtyard by Marriott Oahu North Shore in Lāʻie, next door to the Polynesian Cultural Center. It is about 12 miles up the coast road, 20 to 30 minutes from the gardens, with no mountains to cross.",
-  },
-  {
-   // VERIFY before invitations: Turtle Bay's resort-zone condominiums are still licensed for short stays. Source: City DPP (honolulu.gov/dpp).
-   id: "turtle-bay",
-   at: "turtle-bay",
-   title: "Turtle Bay",
-   minutes: "40",
-   text: "Further around the North Shore, the old Turtle Bay Resort is now The Ritz-Carlton Oʻahu, Turtle Bay. It is about 19 miles from us, 35 to 45 minutes, a little shorter than the drive from Waikīkī and far quieter. The condominiums around the resort are also among the few places on Oʻahu licensed for short stays.",
-  },
-  {
-   id: "ko-olina",
-   at: "ko-olina",
-   title: "Ko Olina",
-   minutes: "60",
-   text: "On the far western shore, Ko Olina has Aulani, the Four Seasons and Marriott’s Ko Olina Beach Club, set around protected lagoons. It is the longest drive to us: about 38 miles, around an hour with clear roads and a good deal more in weekday traffic. We would save it for the days before or after the wedding.",
+   text: "Waikīkī has the most rooms, restaurants and evenings out on the island, and on the wedding day the shuttle leaves from here at 2:30 PM for the ranch, and brings you back. Kualoa Ranch puts the drive at about 45 minutes, over the Likelike Highway and through the Wilson Tunnel. Most hotels add a nightly resort fee and parking on top of the room; at one we checked in late 2026, each was $45 before tax.",
   },
  ] satisfies Stay[],
  stayNotes: [
-  {
-   // VERIFY before invitations: the under-30-night rule, NUC/registration number and TMK display, and the City's compliance map. Source: City DPP, honolulu.gov/dpp (Short-Term Rentals).
-   title: "Before you book a rental",
-   text: "A legal listing for fewer than 30 nights shows two numbers: its City registration or NUC number, and its tax map key (TMK). If a listing for a home in Kailua or Kāneʻohe doesn’t show both, assume it can’t legally be rented for our week. You can look up any TMK on the City’s Short-Term Rental Compliance Map. A licensed bed-and-breakfast is a room or two in a home where the host lives. Hotels don’t appear on the map, and don’t need to.",
-  },
   {
    // VERIFY before invitations: the room-tax rates (TAT 11%, Oʻahu TAT 3%, GET 4.712%, total 18.712%), resort fees being taxed, and the 2025 fee-display rule. Source: Hawaiʻi Department of Taxation, tax.hawaii.gov; Hawaiʻi Office of Consumer Protection (fee display).
    title: "What the bill will say",
    text: "As of 2026, taxes add 18.712% to every room night on Oʻahu: the state’s 11% Transient Accommodations Tax, Oʻahu’s own 3%, and 4.712% general excise. Resort fees are taxed too. Since 2025, hotels and rentals have had to show their required fees in the first price you see. The newest part of the tax, added in 2026, is meant to pay for protecting Hawaiʻi’s forests and shores, preparing the islands for a changing climate, and easing tourism’s footprint.",
   },
-  {
-   // VERIFY before invitations: October 2025 hotel occupancy (over three-quarters) and the October 9, 2028 holiday. Sources: Hawaiʻi Tourism Authority / DBEDT monthly hotel reports; opm.gov federal holidays.
-   id: "book-early",
-   title: "Book early, and keep it refundable",
-   text: "Book as soon as you know you are coming, on a rate you can cancel. Oʻahu is never empty: even in October 2025, one of its quieter months, the island’s hotels were more than three-quarters full. And the Monday after the wedding, October 9, 2028, is a federal holiday (Columbus Day; in Hawaiʻi it is Indigenous Peoples’ Day), so some of you, and plenty of other travelers, will have a long weekend.",
-  },
  ] satisfies PassageItem[],
 
  /**
-  * The drawn coast at the top of the page. Each place points to where its
-  * story is told in full rather than repeating it. The drawing, the pins and
-  * their short names are in components/CoastMap.tsx.
+  * The drawn coast at the top of the page: a short line for each place. The
+  * drawing, the pins and their short names are in components/CoastMap.tsx.
   */
  map: {
-  intro:
-   "An illustration, not a navigational chart. The coastline is drawn by feel and the distances are invented, so please do not use it to find your way. Choose a point to read what happens there.",
   indexLabel: "Places on the chart",
   places: {
    airport: {
     name: "Honolulu airport",
     kind: "Where you land",
     blurb: "Every guest starts here. Collect the car before you do anything else.",
-    link: { href: "#getting-there", label: "Getting there" },
    },
    waikiki: {
     name: "Waikīkī",
     kind: "Where we recommend staying",
     blurb: "The south shore: the most rooms on the island, and where the wedding-day shuttle runs from.",
-    link: { href: "#stay", label: "Where to stay" },
-   },
-   koolina: {
-    name: "Ko Olina",
-    kind: "Where to stay",
-    blurb: "The far western shore: lagoons and big resorts.",
-    link: { href: "#stay", label: "Where to stay" },
-   },
-   northshore: {
-    name: "North Shore",
-    kind: "Where to stay",
-    blurb: "The far side of the island, quiet and green, and closer than it looks.",
-    link: { href: "#stay", label: "Where to stay" },
    },
    ridge: {
     name: "The Koʻolau ridge",
     kind: "The wall down the middle",
     blurb:
      "The green wall that separates the windward side from town. Every drive to the venue crosses it or runs along its foot, and it is the reason the weather changes in ten minutes.",
-    link: { href: "#the-drive", label: "The drive over" },
    },
    kaneohe: {
     name: "Kāneʻohe",
-    kind: "Where to stay",
+    kind: "The bay town by the venue",
     blurb: "The bay town nearest the venue, with a reef flat in front of it.",
-    link: { href: "#stay", label: "Where to stay" },
    },
    beaches: {
     name: "Kailua & Lanikai",
     kind: "Where to spend a morning",
     blurb: "Turquoise water and pale sand on the windward coast.",
-    link: { href: "/island#explore", label: "Kailua, Lanikai and a free day" },
    },
    venue: {
     name: site.venue,
     kind: "The wedding",
     blurb: site.tagline,
-    link: { href: "/island#venue", label: "About this place" },
    },
   } satisfies Record<string, MapPlace>,
   panel: {
@@ -341,7 +248,6 @@ export const travel = {
    ceremony: "Time",
    address: "Address",
    maps: "Open the venue in Google Maps",
-   week: "Wedding week, in order",
    here: "Happening here",
    /** Beside each place to stay on the chart. */
    minutes: "{minutes} minutes to the gardens",

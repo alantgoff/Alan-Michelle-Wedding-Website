@@ -34,7 +34,6 @@ export const faqGroups: FaqGroup[] = [
         q: "When is the wedding?",
         // The date, the place and the time all come from content/site.ts.
         a: `${site.weddingDate}, at ${site.venue}. ${site.ceremonyTime}.`,
-        link: { href: "/week", label: "The whole week" },
       },
       {
         q: "How do I RSVP?",
@@ -61,8 +60,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What will the weather be like?",
-        a: "Warm and humid, with a breeze off the water in the evening and perhaps a brief shower. In the last couple of weeks the Travel page shows the real forecast for the day.",
-        link: { href: "/travel#weather", label: "The weather" },
+        a: "Warm and sunny, with a breeze off the water in the evening and perhaps a brief shower. The home page shows what early October usually brings, and the real forecast for the day in the last couple of weeks.",
       },
       {
         q: "Is anything planned besides the wedding?",
@@ -83,44 +81,38 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "How long should we come for?",
         a: "A week, if you can. Arrive any time from the weekend before, fly home any time after the ceremony on Friday, October 6, and treat it as a vacation.",
-        link: { href: "/travel#make-a-week", label: "Make a week of it" },
       },
       {
         q: "Where should we stay?",
-        a: "In Waikīkī, where the wedding-day shuttle runs from. It has the most rooms, restaurants and evenings out on the island. Book early, on a rate you can cancel.",
+        a: "In Waikīkī, where the wedding-day shuttle leaves from. It has the most rooms, restaurants and evenings out on the island.",
         link: { href: "/travel#stay", label: "Where to stay" },
       },
       {
-        // VERIFY before invitations: the REAL ID rule (with the Travel page's version). Source: tsa.gov.
+        // VERIFY before invitations: the REAL ID rule (with the Logistics page's version). Source: tsa.gov.
         q: "Do I need a passport?",
         a: "Not if you are flying from within the United States, but every adult needs a REAL ID–compliant license, a passport or another ID on TSA’s list.",
-        link: { href: "/travel#right-id", label: "Bring the right ID" },
       },
       {
         q: "Will transportation be provided?",
-        // TODO: shuttle pickup times and stop (on the Travel page).
-        a: "On the wedding day, yes: a shuttle runs between Waikīkī and Kualoa Ranch. For the rest of the week, a rental car is the easiest way to see the island.",
+        // TODO: where the shuttle stops in Waikīkī (on the Logistics page).
+        a: "On the wedding day, yes: a shuttle picks guests up in Waikīkī at 2:30 PM and takes about an hour to reach Kualoa Ranch, then brings you back. For the rest of the week, a rental car is the easiest way to see the island.",
         link: { href: "/travel#shuttle", label: "The wedding-day shuttle" },
       },
       {
         q: "Is there parking at the venue?",
         a: "Some, but not a lot, so please take the shuttle or share a car. We will send the way in, and where to park, closer to the day.",
-        link: { href: "/travel#the-drive", label: "The way to the ranch, and parking" },
       },
       {
         q: "How long is the drive?",
         a: "Longer than your map will say. On a clear road it is under an hour from Waikīkī or the airport, and the wedding afternoon is a Friday, with the traffic flowing our way. On the wedding day the shuttle does the driving.",
-        link: { href: "/travel#wedding-afternoon", label: "When to leave" },
       },
       {
         q: "How do I get home afterward?",
         a: "On the shuttle, back to Waikīkī. If you drive instead, please settle it before you come: a designated driver or a shared car is safest, because rideshare cars are few on this side of the island at night.",
-        link: { href: "/travel#getting-home", label: "Getting home from the reception" },
       },
       {
         q: "What time is it in Hawaiʻi?",
         a: "During the wedding week, three hours behind the West Coast and six behind the East Coast. Hawaiʻi does not change its clocks.",
-        link: { href: "/travel#island-time", label: "Island time, and the jet lag" },
       },
     ],
   },
@@ -139,7 +131,6 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Do little ones need car seats?",
         a: "Yes. Hawaiʻi law requires a car seat or booster for young children, so please bring one, or reserve one with your rental car.",
-        link: { href: "/travel#car-seats", label: "The rule, by age and height" },
       },
       {
         // VERIFY before invitations: the ranch's rules on pets, comfort and service animals. Source: kualoa.com (FAQ / policies).
@@ -165,7 +156,6 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Will my phone work?",
         a: "Mostly. Some beaches, mountains and valleys have no signal, so save the venue address and a screenshot of the week’s schedule before you set off.",
-        link: { href: "/week", label: "Wedding week, to screenshot" },
       },
       {
         q: "Can I take fruit or my lei home?",

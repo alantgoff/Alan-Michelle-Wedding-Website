@@ -12,9 +12,9 @@
  * Everything else is optional, and shows only when you fill it in:
  *
  *   date: "2024"
- *     a date or a year on the rail above the chapter's number. The first
- *     and last chapters have theirs: we started dating on October 7, 2023,
- *     and the proposal was on July 8, 2026.
+ *     a date or a year on the rail above the chapter's number. Three have
+ *     theirs: we started dating on October 7, 2023, Vermont was December 9,
+ *     2023, and the proposal was on July 8, 2026.
  *
  *   text: "…"
  *     a few lines of the story, set with a drop cap.
@@ -49,7 +49,7 @@ export type StoryMoment = {
 
 export const story: StoryMoment[] = [
   { date: "October 7, 2023", title: "Where it started: the OU trip", short: "The OU trip", photos: ["ou-trip"] },
-  { title: "Vermont", photos: ["vermont", "vermont-friends"] },
+  { date: "December 9, 2023", title: "Vermont", photos: ["vermont", "vermont-friends"] },
   { title: "Hawaiʻi", photos: ["hawaii"] },
   { title: "Yosemite", photos: ["yosemite", "yosemite-friends"] },
   { title: "Bali and Thailand", photos: ["bali", "thailand"] },
@@ -73,10 +73,8 @@ export const story: StoryMoment[] = [
 /** The words around the chapters. {date} is filled in for you. */
 export const storyPage = {
   tab: "Our story",
-  kicker: "Our story",
-  title: "The road here",
-  intro: "Our story so far, chapter by chapter, in pictures. The words are still to come.",
-  contents: "Chapters",
+  /** The banner says only this. */
+  title: "Our Story",
   notesLabel: "Notes in the margin",
   who: { A: "Alan", M: "Michelle" },
   closingLabel: "Closing",

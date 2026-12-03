@@ -762,68 +762,6 @@ h3 {
   text-wrap: balance;
 }
 
-/* ---------- Section link cards ---------------------------- */
-
-.link-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--rule);
-  border-block: 1px solid var(--rule);
-}
-.link-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 270px;
-  padding: 28px;
-  background: var(--white);
-  text-decoration: none;
-  overflow: hidden;
-  isolation: isolate;
-}
-.link-card .card-media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.55;
-  transition: opacity 0.45s;
-}
-.link-card .card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* A cream wash keeps the type dark on white; the photograph shows through
-   faintly at rest and fully on hover, so the card brightens, not darkens. */
-.link-card .card-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--cream) 70%, transparent);
-}
-.link-card:hover .card-media,
-.link-card:focus-visible .card-media {
-  opacity: 1;
-}
-.link-card .num {
-  font-size: 0.7rem;
-  font-style: italic;
-  letter-spacing: 0.16em;
-  color: var(--deep);
-  margin-bottom: auto;
-}
-.link-card h3 {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-}
-.link-card .go {
-  margin-top: 12px;
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  color: var(--deep);
-}
-
 /* ---------- Interior pages -------------------------------- */
 
 .page-hero {
@@ -1074,30 +1012,7 @@ h3 {
 .chapter > p {
   max-width: var(--measure);
 }
-.chapter > .chapter-back {
-  margin: clamp(30px, 4vw, 48px) 0 0;
-  font-size: 0.86rem;
-  font-style: italic;
-  letter-spacing: 0.04em;
-}
-.chapter-back a {
-  position: relative;
-  color: var(--lagoon);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--lagoon) 45%, transparent);
-}
-/* A larger area to tap, with the look unchanged. */
-.chapter-back a::after {
-  content: "";
-  position: absolute;
-  inset: -13px -8px;
-}
-.chapter-back a::before {
-  content: "↑ ";
-}
-.chapter-back a:hover {
-  border-bottom-color: var(--lagoon);
-}
+
 .passages {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
@@ -1925,78 +1840,6 @@ a.place-name:hover {
   transform-origin: 50% 100%;
 }
 
-/* ---------- Travel: chart intro ---------------------------- */
-
-.coast-intro {
-  max-width: 62ch;
-  margin: -8px 0 30px;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
-/* Travel's two-minute version: the essentials in three ruled columns,
-   above the contents strip. */
-.two-minute {
-  max-width: 1400px;
-  padding: clamp(30px, 4.5vw, 56px) var(--gutter) clamp(26px, 4vw, 44px);
-}
-.two-minute h2 {
-  margin: 0 0 clamp(16px, 2vw, 24px);
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-}
-.two-minute ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px clamp(24px, 3.5vw, 56px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: two-minute;
-}
-.two-minute li {
-  position: relative;
-  padding: 16px 0 0;
-  border-top: 1px solid var(--ink-line);
-  counter-increment: two-minute;
-}
-.two-minute h3 {
-  margin: 0 0 8px;
-  font-size: 1.3rem;
-}
-.two-minute h3::before {
-  content: counter(two-minute) ". ";
-  color: var(--lagoon);
-}
-.two-minute p {
-  margin: 0;
-  max-width: 44ch;
-  text-wrap: pretty;
-}
-.two-minute .more-link {
-  margin-top: 8px;
-}
-@media (max-width: 1200px) {
-  .two-minute ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 680px) {
-  .two-minute ol {
-    grid-template-columns: 1fr;
-  }
-}
-/* Under the weather: the sea itself is told on The island page. */
-.weather-water {
-  margin: clamp(26px, 3.5vw, 40px) 0 0;
-  font-style: italic;
-  color: var(--muted);
-}
-.weather-water a {
-  white-space: nowrap;
-  font-style: normal;
-  color: var(--lagoon);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--lagoon) 45%, transparent);
-}
 /* An opening paragraph under a section heading. */
 .section-intro {
   max-width: 62ch;
@@ -2011,6 +1854,8 @@ a.place-name:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 18px;
+  /* One place to stay now: keep its card to a comfortable reading width. */
+  max-width: 760px;
 }
 .stay {
   padding: 28px 30px 30px;
@@ -2071,6 +1916,38 @@ a.place-name:hover {
   cursor: pointer;
 }
 
+/* Our recommendation, under the Logistics banner: a small bulleted note. */
+.two-minute {
+  max-width: 880px;
+  margin: clamp(26px, 4vw, 44px) var(--gutter) 0;
+  padding: 18px 22px 16px;
+  border-left: 3px solid var(--lagoon);
+  background: var(--paper);
+}
+.two-minute h2 {
+  margin: 0 0 8px;
+  font-family: var(--body);
+  font-size: 0.74rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lagoon);
+}
+.two-minute ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+  list-style: disc;
+}
+.two-minute li {
+  margin: 4px 0;
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+.two-minute li::marker {
+  color: var(--lagoon);
+}
+
 /* ---------- Travel: the trip in stages -------------------- */
 
 .travel-stage {
@@ -2091,32 +1968,9 @@ a.place-name:hover {
   margin-bottom: 16px;
   background: var(--ink-line);
 }
-.onward .label {
-  margin: 0;
-  font-size: 0.68rem;
-  font-style: italic;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lagoon);
-}
 
 .water-notes {
   margin-top: clamp(34px, 5vw, 56px);
-}
-
-/* Sends a reader on to the next page of the guide. */
-.onward {
-  max-width: 1400px;
-  padding: clamp(40px, 6vw, 72px) var(--gutter) clamp(58px, 9vw, 110px);
-  border-top: 1px solid var(--rule);
-}
-.onward-text {
-  max-width: 30ch;
-  margin: 10px 0 22px;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-  line-height: 1.25;
-  text-wrap: balance;
 }
 
 /* ---------- Travel: weather -------------------------------- */
@@ -2934,12 +2788,6 @@ footer {
   transform: none;
 }
 
-@media (max-width: 1100px) {
-  .link-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 620px) {
   /* On a phone the words span the whole banner, so the wash does too. */
   .hero::after,
@@ -2958,12 +2806,8 @@ footer {
         color-mix(in srgb, var(--cream) 30%, transparent) 100%
       );
   }
-  .link-grid {
-    grid-template-columns: 1fr;
-  }
-  .link-card {
-    min-height: 150px;
-  }
+  
+  
 }
 
 /* The header's real height is measured and written to --nav-h by
@@ -3246,15 +3090,12 @@ footer {
   .page-hero-media,
   .welcome-media,
   .hero-mark,
-  .link-grid,
   .facts-actions,
   .hero-weekend,
   .coast-panel-photo,
   .print-button,
   .plumeria-layer,
   .curtain,
-  .onward,
-  .chapter-back,
   .own-time-more,
   .flower-ear-hint,
   .footer-row {
@@ -3808,7 +3649,6 @@ footer {
     display: none !important;
   }
 }
-
 
 /* ---------- My week and "Open on…" (The island) ------------- */
 
