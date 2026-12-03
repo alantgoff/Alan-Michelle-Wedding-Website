@@ -205,7 +205,9 @@ in `components/Logo.tsx`. The three images in `app/` are flat files and need reg
   stipple at the foot. The coast map on Logistics draws both ranges as hachured relief. The fine detail (hatching, stipple) was generated once and
   pasted in as path data, so nothing is computed when a page loads.
 - Our story is set like a small book: fourteen chapters on a spine, each with its photographs mounted
-  as plates with paper corners. Add `text` to a chapter in `content/story.ts` and it opens with a drop cap; add
+  as plates with paper corners. Add `voices` to a chapter and each of us appears in our own words as
+  two notes taped to the page, a little askew (Alan's in the text face with a teal badge, Michelle's
+  in the display face with a sea-green one); the first five chapters have theirs. Add `text` to a chapter in `content/story.ts` and it opens with a drop cap; add
   `notes` and they appear in the margin, initialled, one voice each; add `small` for extra photographs
   set small in a row under the main ones (the OU trip's painted cooler).
 - Dress code shows the palette as pinked cloth samples and has a plumeria that moves from ear to ear.

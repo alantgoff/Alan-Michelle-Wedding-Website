@@ -1709,6 +1709,119 @@ a.place-name:hover {
   font-size: 1.22rem;
   line-height: 1.3;
 }
+/* Each of us in our own words: two notes taped to the page, a little askew.
+   Alan's in the text face with a teal mark, Michelle's in the display face
+   with a sea-green one, as in the margin notes. */
+.story-voices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 36px);
+  max-width: 1000px;
+  margin: 26px 0 8px;
+}
+.voice {
+  position: relative;
+  margin: 0;
+  padding: 28px 26px 24px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgb(18 60 62 / 0.08),
+    0 16px 30px -22px rgb(18 60 62 / 0.35);
+}
+/* A strip of tape holding the note on. */
+.voice::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 88px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: color-mix(in srgb, var(--aqua) 30%, transparent);
+  box-shadow: 0 1px 1px rgb(18 60 62 / 0.05);
+}
+.voice-m::before {
+  rotate: 2.5deg;
+  background: color-mix(in srgb, var(--sun) 42%, transparent);
+}
+/* A big opening quotation mark, set back in the corner. */
+.voice::after {
+  content: "“";
+  position: absolute;
+  top: 2px;
+  right: 18px;
+  font-family: var(--display);
+  font-size: 5rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--lagoon) 16%, transparent);
+  pointer-events: none;
+}
+.voice-m::after {
+  color: color-mix(in srgb, var(--seagrass) 20%, transparent);
+}
+.voice figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 0.74rem;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lagoon);
+}
+.voice-m figcaption {
+  color: var(--seagrass);
+}
+.voice-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--lagoon);
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.voice-m .voice-mark {
+  background: var(--seagrass);
+}
+.voice blockquote {
+  margin: 0;
+}
+.voice p {
+  margin: 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.voice-m p {
+  font-family: var(--display);
+  font-size: 1.24rem;
+  line-height: 1.45;
+}
+@media (max-width: 820px) {
+  .story-voices {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .voice {
+    padding: 26px 20px 20px;
+  }
+}
+@media print {
+  .voice {
+    break-inside: avoid;
+    rotate: none !important;
+  }
+}
 @media (min-width: 1100px) {
   .story-text-noted {
     display: grid;

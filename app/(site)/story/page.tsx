@@ -58,6 +58,29 @@ export default function Story() {
                     </div>
                   ) : null}
 
+                  {moment.voices?.length ? (
+                    // Each of us in our own words, as written: two notes taped to the page, a little askew.
+                    <div className="story-voices">
+                      {moment.voices.map((v, k) => (
+                        <figure
+                          className={`voice voice-${v.by.toLowerCase()}`}
+                          key={v.by + k}
+                          style={{ rotate: (i + k) % 2 ? "0.7deg" : "-0.6deg" }}
+                        >
+                          <figcaption>
+                            <span className="voice-mark" aria-hidden="true">
+                              {v.by}
+                            </span>
+                            {copy.who[v.by]}
+                          </figcaption>
+                          <blockquote>
+                            <p>{v.text}</p>
+                          </blockquote>
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
+
                   {moment.photos?.length ? (
                     // Tipped-in plates at each photograph's own shape: the main one first and larger.
                     <div className="story-plates">
