@@ -12,9 +12,10 @@
  * Everything else is optional, and shows only when you fill it in:
  *
  *   date: "2024"
- *     a date or a year on the rail above the chapter's number. Four have
+ *     a date or a year on the rail above the chapter's number. Five have
  *     theirs: we started dating on October 7, 2023, Vermont was December 9,
- *     2023, Hawaiʻi January 25, 2024, and the proposal was on July 8, 2026.
+ *     2023, Hawaiʻi January 25, 2024, Bali and Thailand June 8, 2024, and
+ *     the proposal was on July 8, 2026.
  *
  *   text: "…"
  *     a few lines of the story, set with a drop cap.
@@ -54,7 +55,7 @@ export const story: StoryMoment[] = [
   { date: "December 9, 2023", title: "Vermont", photos: ["vermont", "vermont-friends"] },
   { date: "January 25, 2024", title: "Hawaiʻi", photos: ["hawaii", "hawaii-lighthouse", "hawaii-beach"] },
   { title: "Yosemite", photos: ["yosemite", "yosemite-friends"] },
-  { title: "Bali and Thailand", photos: ["bali", "thailand"] },
+  { date: "June 8, 2024", title: "Bali and Thailand", photos: ["bali", "thailand"] },
   { title: "Our first New York trip, while we were long-distance", short: "New York", photos: ["new-york-1", "new-york-2"] },
   { title: "Disney", photos: ["disney-1", "disney-2", "disney-3"] },
   { title: "Iceland", photos: ["iceland"] },
